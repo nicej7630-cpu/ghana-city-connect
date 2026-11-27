@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<title>Ghana City Connect · Meet. Connect. Discover Love.</title>
+<style>
+:root{--navy:#0B1020;--navy2:#151B33;--pink:#FF4FA3;--purple:#8B5CF6;--white:#FFFFFF;--muted:#9AA3C7;--card:#1A2142;--line:#2A3360}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:var(--navy);color:var(--white);min-height:100vh}
+body.light{background:#F6F4FB;color:#1C1B2E}
+body.light .card,body.light .panel{background:#fff;color:#1C1B2E;border-color:#E6E1F2}
+body.light .muted{color:#6B6790}
+body.light .navbar{background:#fff;border-color:#E6E1F2}
+button{font:inherit;cursor:pointer;border:0}
+.hidden{display:none !important}
+.grad{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff}
+.btn{padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px}
+.btn.ghost{background:transparent;border:1.5px solid var(--pink);color:var(--pink)}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:80px}
+@media(min-width:900px){.wrap{max-width:1000px}}
+/* welcome */
+.welcome{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:radial-gradient(circle at 20% 10%,rgba(255,79,163,.35),transparent 40%),radial-gradient(circle at 85% 90%,rgba(139,92,246,.35),transparent 40%),var(--navy)}
+.logo{width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin-bottom:18px;box-shadow:0 18px 40px rgba(255,79,163,.35)}
+.welcome h1{font-size:34px;font-weight:900;letter-spacing:-.5px}
+.welcome p{color:var(--muted);margin:10px 0 26px;font-size:16px}
+.photos{display:flex;gap:10px;margin-bottom:28px}
+.photos div{width:68px;height:90px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
+.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+select,input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--navy2);color:var(--white);font:inherit}
+body.light select,body.light input,body.light textarea{background:#fff;color:#1C1B2E;border-color:#D8D2E8}
+label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px}
+h2{font-size:22px;font-weight:800;margin-bottom:6px}
+.msg{color:#FF8AB0;font-size:13px;margin-top:8px;min-height:18px}
+/* top + nav */
+.top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
+.top b{font-size:18px;font-weight:900}
+.navbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;display:flex;background:var(--navy2);border-top:1px solid var(--line);z-index:10}
+@media(min-width:900px){.navbar{max-width:1000px}}
+.navbar button{flex:1;background:none;color:var(--muted);padding:10px 2px 12px;font-size:11px;font-weight:700}
+.navbar button span{display:block;font-size:20px;margin-bottom:2px}
+.navbar button.on{color:var(--pink)}
+/* discover */
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
+.stack{padding:10px 16px;display:flex;justify-content:center}
+.pcard{width:100%;max-width:380px;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .25s}
+.pavatar{height:300px;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:#fff;position:relative}
+.pavatar .tag{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
+.pbody{padding:18px}
+.pbody h3{font-size:22px;font-weight:800}
+.pbody p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.5}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.chips span{background:var(--navy2);border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:12px;color:var(--white)}
+body.light .chips span{background:#F3F0FA;color:#1C1B2E}
+.actions{display:flex;justify-content:center;gap:24px;margin:16px 0}
+.actions button{width:64px;height:64px;border-radius:50%;font-size:26px;background:var(--card);border:1px solid var(--line);color:var(--white)}
+.actions .like{background:linear-gradient(135deg,var(--pink),var(--purple));border:0}
+.list .item{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}
+.dot{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;flex-shrink:0}
+.item small{color:var(--muted)}
+.match{position:fixed;inset:0;background:rgba(5,7,16,.92);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
+.match .box{text-align:center;max-width:360px}
+.match h2{font-size:34px;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;color:transparent}
+/* chat */
+.chat{display:flex;flex-direction:column;height:calc(100vh - 150px);padding:0 16px}
+body.in-chat .navbar{display:none}
+body.in-chat .chat{height:calc(100vh - 130px)}
+.bubbles{flex:1;overflow:auto;padding:10px 0;display:flex;flex-direction:column;gap:8px}
+.b{max-width:78%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.4}
+.b.me{align-self:flex-end;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border-bottom-right-radius:6px}
+.b.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
+.b small{display:block;font-size:10px;opacity:.7;margin-top:4px}
+.compose{display:flex;gap:8px;padding:10px 0}
+.compose input{flex:1}
+.sm{background:none;color:var(--pink);font-weight:700;font-size:13px;padding:6px}
+.notice{background:rgba(255,79,163,.12);border:1px solid rgba(255,79,163,.35);color:#FFD1E6;padding:10px 12px;border-radius:12px;font-size:12px;margin:10px 16px;line-height:1.5}
+body.light .notice{color:#7A2456}
+.toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
+
+/* ===== PREMIUM 3D LAYER ===== */
+body{background:radial-gradient(1200px 700px at 15% -10%,rgba(255,79,163,.22),transparent 60%),radial-gradient(900px 600px at 95% 110%,rgba(139,92,246,.28),transparent 60%),#0B1020 !important;perspective:1200px}
+body.light{background:radial-gradient(1200px 700px at 15% -10%,rgba(255,79,163,.12),transparent 60%),#F6F4FB !important}
+.welcome{overflow:hidden}
+.welcome::before,.welcome::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);z-index:0;animation:float 9s ease-in-out infinite}
+.welcome::before{width:320px;height:320px;background:rgba(255,79,163,.35);top:-80px;left:-80px}
+.welcome::after{width:360px;height:360px;background:rgba(139,92,246,.35);bottom:-100px;right:-100px;animation-delay:-4s}
+.welcome>*{position:relative;z-index:1}
+@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-18px) scale(1.06)}}
+.logo{transform-style:preserve-3d;animation:spin3d 8s ease-in-out infinite;border:1px solid rgba(255,255,255,.25)}
+@keyframes spin3d{0%,100%{transform:rotateY(-12deg) rotateX(8deg)}50%{transform:rotateY(12deg) rotateX(-8deg)}}
+.welcome h1{background:linear-gradient(135deg,#fff 30%,#FFB3DA 70%,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.photos{perspective:800px;margin-bottom:34px}
+.photos div{transform-style:preserve-3d;transition:transform .5s;border:1px solid rgba(255,255,255,.3)}
+.photos div:nth-child(1){transform:rotateY(18deg) translateZ(-10px) translateX(10px)}
+.photos div:nth-child(2){transform:translateZ(30px) scale(1.08)}
+.photos div:nth-child(3){transform:rotateY(-18deg) translateZ(-10px) translateX(-10px)}
+.photos div:hover{transform:translateZ(60px) scale(1.12)}
+.btn{transition:transform .25s,box-shadow .25s;box-shadow:0 10px 24px rgba(255,79,163,.25)}
+.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 32px rgba(255,79,163,.4)}
+.btn.ghost{box-shadow:none;background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),var(--card);backdrop-filter:blur(14px);box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);border-radius:26px}
+.top{backdrop-filter:blur(10px)}
+.navbar{background:rgba(21,27,51,.82);backdrop-filter:blur(16px);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.navbar button.on span{transform:translateY(-3px) scale(1.15);filter:drop-shadow(0 6px 10px rgba(255,79,163,.6));transition:transform .3s}
+.navbar button span{transition:transform .3s}
+.pcard{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;border:1px solid rgba(255,255,255,.12);will-change:transform}
+.pcard:hover{box-shadow:0 40px 60px -20px rgba(255,79,163,.35),0 20px 30px -10px rgba(0,0,0,.5)}
+.pavatar{transform:translateZ(40px);background-size:200% 200%;animation:shimmer 10s ease infinite}
+@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+.pavatar::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,rgba(11,16,32,.85))}
+.pbody{transform:translateZ(20px);position:relative}
+.pbody h3{background:linear-gradient(135deg,#fff,#FFD1E6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.actions button{transition:transform .25s,box-shadow .25s;box-shadow:0 12px 24px rgba(0,0,0,.35)}
+.actions button:hover{transform:translateY(-4px) scale(1.06)}
+.actions .like{box-shadow:0 14px 30px rgba(255,79,163,.45)}
+.match{background:radial-gradient(circle at 50% 40%,rgba(255,79,163,.35),rgba(5,7,16,.96) 60%)}
+.match .box{transform-style:preserve-3d;animation:popin .6s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes popin{0%{transform:translateZ(-200px) scale(.6);opacity:0}100%{transform:translateZ(0) scale(1);opacity:1}}
+.b.me{box-shadow:0 10px 22px rgba(255,79,163,.3)}
+.b{animation:rise .35s ease}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
+.dot{box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.25)}
+.item{transition:background .2s,transform .2s}
+.item:hover{background:rgba(255,255,255,.04);transform:translateX(4px)}
+</style>
+</head>
+<body>
+
+<!-- WELCOME -->
+<section id="welcome" class="welcome">
+  <div class="logo grad">GC</div>
+  <h1>Ghana City Connect</h1>
+  <p>Meet. Connect. Discover Love.</p>
+  <div class="photos">
+    <div style="background:linear-gradient(160deg,#FF4FA3,#8B5CF6)">A</div>
+    <div style="background:linear-gradient(160deg,#8B5CF6,#3B82F6)">K</div>
+    <div style="background:linear-gradient(160deg,#FF7AB8,#FF4FA3)">N</div>
+  </div>
+  <div style="width:100%;max-width:320px">
+    <label for="wlLang">Language</label>
+    <select id="wlLang"><option>English</option><option>Français</option><option>Español</option><option>Português</option><option>العربية</option><option>Deutsch</option><option>Kiswahili</option><option>Hausa</option><option>Yorùbá</option><option>Twi</option></select>
+    <label for="wlCountry">Country</label>
+    <select id="wlCountry"><option>Ghana</option><option>Nigeria</option><option>South Africa</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select>
+    <div class="row" style="margin-top:22px"><button class="btn grad" style="width:100%" onclick="show('signup')">Sign up</button></div>
+    <div class="row"><button class="btn ghost" style="width:100%" onclick="show('login')">Log in</button></div>
+    <p style="font-size:12px;margin-top:18px">Members must be 18 or older. Preview with sample profiles.</p>
+  </div>
+</section>
+
+<!-- SIGN UP -->
+<section id="signup" class="hidden wrap">
+  <div class="top"><button class="sm" onclick="show('welcome')">← Back</button><b>Create account</b><span></span></div>
+  <div class="panel">
+    <label>Full name</label><input id="suName"/>
+    <label>Email address</label><input id="suEmail" type="email"/>
+    <label>Password (at least 8 characters)</label><input id="suPass" type="password"/>
+    <label>Date of birth</label><input id="suDob" type="date"/>
+    <label>Gender</label><select id="suGender"><option>Woman</option><option>Man</option><option>Non-binary</option><option>Prefer to self-describe</option></select>
+    <label>Country</label><input id="suCountry" value="Ghana"/>
+    <label>City</label><input id="suCity" placeholder="e.g. Accra"/>
+    <label>Preferred language</label><select id="suLang"><option>English</option><option>French</option><option>Spanish</option><option>Portuguese</option><option>Arabic</option><option>German</option><option>Swahili</option><option>Hausa</option><option>Yoruba</option><option>Twi</option></select>
+    <div class="notice">By continuing you confirm you are 18 or older, and you agree to the community guidelines. Preview: your details stay on this device.</div>
+    <button class="btn grad" style="width:100%" onclick="signup()">Create account</button>
+    <div id="suMsg" class="msg"></div>
+  </div>
+</section>
+
+<!-- LOG IN -->
+<section id="login" class="hidden wrap">
+  <div class="top"><button class="sm" onclick="show('welcome')">← Back</button><b>Log in</b><span></span></div>
+  <div class="panel">
+    <label>Email address</label><input id="liEmail" type="email"/>
+    <label>Password</label><input id="liPass" type="password"/>
+    <button class="btn grad" style="width:100%;margin-top:16px" onclick="login()">Log in</button>
+    <div id="liMsg" class="msg"></div>
+    <p class="muted" style="font-size:12px;margin-top:14px">Preview: log in with the account you created on this device.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<section id="app" class="hidden">
+  <div class="top"><b>Ghana City Connect</b><span id="whoami" class="muted" style="font-size:13px"></span></div>
+
+  <!-- DISCOVER -->
+  <div id="tab-discover" class="tab">
+    <div class="filters">
+      <select id="fCountry" onchange="renderCard()"><option value="">Any country</option></select>
+      <select id="fAge" onchange="renderCard()"><option value="">Any age</option><option value="18-25">18–25</option><option value="26-35">26–35</option><option value="36-50">36–50</option></select>
+    </div>
+    <div class="stack"><div id="cardWrap"></div></div>
+    <div class="actions" id="actions">
+      <button onclick="swipe(false)" aria-label="Pass">✕</button>
+      <button class="like" onclick="swipe(true)" aria-label="Like">♥</button>
+    </div>
+    <p class="muted" style="text-align:center;font-size:12px" id="likesLeft"></p>
+  </div>
+
+  <!-- LIKES -->
+  <div id="tab-likes" class="tab hidden">
+    <div class="top"><b>Your likes</b></div>
+    <div class="panel list"><div id="likesList"></div></div>
+  </div>
+
+  <!-- MATCHES -->
+  <div id="tab-matches" class="tab hidden">
+    <div class="top"><b>Matches</b></div>
+    <div class="panel list"><div id="matchesList"></div></div>
+  </div>
+
+  <!-- MESSAGES -->
+  <div id="tab-messages" class="tab hidden">
+    <div id="msgList"></div>
+    <div id="chatView" class="hidden">
+      <div class="top"><button class="sm" onclick="closeChat()">← Matches</button><b id="chatName"></b><span><button class="sm" onclick="reportUser()">Report</button> <button class="sm" onclick="blockUser()">Block</button></span></div>
+      <div class="notice">Demo chat. Replies are scripted, not from real people. Never share bank details or passwords.</div>
+      <div class="chat"><div class="bubbles" id="bubbles"></div>
+        <div class="compose"><input id="msgInput" placeholder="Write a message" onkeydown="if(event.key==='Enter')sendMsg()"/><button class="btn grad" onclick="sendMsg()">Send</button></div></div>
+    </div>
+  </div>
+
+  <!-- PROFILE -->
+  <div id="tab-profile" class="tab hidden">
+    <div class="top"><b>Your profile</b></div>
+    <div class="panel">
+      <div class="dot grad" style="width:96px;height:96px;font-size:34px;margin:0 auto 12px" id="myAvatar">?</div>
+      <h2 id="myName" style="text-align:center"></h2>
+      <p class="muted" id="myInfo" style="text-align:center;font-size:14px"></p>
+      <label>Bio</label><textarea id="myBio" rows="3" placeholder="Tell people about yourself"></textarea>
+      <label>Interests (comma separated)</label><input id="myInterests" placeholder="music, travel, cooking"/>
+      <label>I am looking for</label><select id="myIntent"><option>Long-term relationship</option><option>Dating</option><option>Friendship</option><option>Not sure yet</option></select>
+      <button class="btn grad" style="width:100%;margin-top:14px" onclick="saveProfile()">Save profile</button>
+      <div id="pMsg" class="msg"></div>
+    </div>
+    <div class="panel">
+      <div class="toggle"><span>Dark mode</span><input type="checkbox" id="darkToggle" onchange="toggleDark()" style="width:auto"/></div>
+      <div class="toggle"><span>Show my city to matches</span><input type="checkbox" checked style="width:auto"/></div>
+      <div class="toggle"><span>Notifications for new matches</span><input type="checkbox" checked style="width:auto"/></div>
+      <button class="btn ghost" style="width:100%;margin-top:16px" onclick="resetDemo()">Delete account and demo data</button>
+      <button class="btn ghost" style="width:100%;margin-top:10px" onclick="logout()">Log out</button>
+    </div>
+    <div class="panel" style="font-size:13px;color:var(--muted)">
+      <b style="color:var(--white)">Safety</b>
+      <p style="margin-top:8px">Never share bank details, passwords or one-time codes. Report anyone who asks for money. Members must be 18 or older.</p>
+    </div>
+  </div>
+
+  <nav class="navbar">
+    <button class="on" data-t="discover" onclick="tab('discover')"><span>🔥</span>Discover</button>
+    <button data-t="likes" onclick="tab('likes')"><span>♥</span>Likes</button>
+    <button data-t="matches" onclick="tab('matches')"><span>✦</span>Matches</button>
+    <button data-t="messages" onclick="tab('messages')"><span>💬</span>Messages</button>
+    <button data-t="profile" onclick="tab('profile')"><span>👤</span>Profile</button>
+  </nav>
+</section>
+
+<!-- MATCH CELEBRATION -->
+<div id="matchScreen" class="match hidden" onclick="this.classList.add('hidden')">
+  <div class="box">
+    <h2>It's a match!</h2>
+    <p style="margin:12px 0 22px">You and <b id="matchName"></b> liked each other.</p>
+    <button class="btn grad" onclick="event.stopPropagation();openChatWith(matchedId)">Start conversation</button>
+    <div style="margin-top:12px"><button class="btn ghost" onclick="event.stopPropagation();document.getElementById('matchScreen').classList.add('hidden')">Keep discovering</button></div>
+  </div>
+</div>
+
+<script>
+// ---------- SAMPLE PROFILES (fictional, no real people) ----------
+const SAMPLES = [
+  {id:'s1',name:'Ama',age:27,country:'Ghana',city:'Accra',bio:'Coffee lover, weekend hiker, loves a good conversation.',interests:['hiking','coffee','music'],intent:'Long-term relationship',lang:'English',c:'#FF4FA3',likesBack:true},
+  {id:'s2',name:'Kofi',age:31,country:'Ghana',city:'Kumasi',bio:'Architect who cooks too much jollof. Looking for my travel partner.',interests:['travel','cooking','football'],intent:'Dating',lang:'English',c:'#8B5CF6',likesBack:false},
+  {id:'s3',name:'Zanele',age:29,country:'South Africa',city:'Cape Town',bio:'Photographer, ocean swimmer, always up for a sunrise.',interests:['photography','swimming','art'],intent:'Long-term relationship',lang:'English',c:'#3B82F6',likesBack:true},
+  {id:'s4',name:'Chinedu',age:34,country:'Nigeria',city:'Lagos',bio:'Software engineer and amateur drummer. Good food, better company.',interests:['music','tech','food'],intent:'Friendship',lang:'English',c:'#10B981',likesBack:false},
+  {id:'s5',name:'Sophie',age:26,country:'United Kingdom',city:'London',bio:'Books, bikes and bad puns. Tell me your favourite film.',interests:['books','cycling','film'],intent:'Dating',lang:'English',c:'#F59E0B',likesBack:true},
+  {id:'s6',name:'Lucas',age:33,country:'Canada',city:'Toronto',bio:'Chef in training. I make the best pancakes on Sundays.',interests:['cooking','travel','yoga'],intent:'Long-term relationship',lang:'English',c:'#EF4444',likesBack:false},
+  {id:'s7',name:'Mariam',age:24,country:'Nigeria',city:'Abuja',bio:'Medical student, dancer, looking for genuine people.',interests:['dance','reading','fitness'],intent:'Dating',lang:'Hausa',c:'#EC4899',likesBack:true},
+  {id:'s8',name:'Emeka',age:38,country:'United States',city:'Houston',bio:'Dad of two, loves basketball and slow Saturday mornings.',interests:['sports','family','music'],intent:'Long-term relationship',lang:'English',c:'#0EA5E9',likesBack:false},
+  {id:'s9',name:'Adwoa',age:22,country:'Ghana',city:'Takoradi',bio:'Final-year law student. Fashion, poetry and good debates.',interests:['fashion','poetry','debate'],intent:'Friendship',lang:'Twi',c:'#A855F7',likesBack:true},
+  {id:'s10',name:'Julien',age:30,country:'France',city:'Paris',bio:'Bakery owner who believes in slow mornings and fast bikes.',interests:['bread','cycling','wine'],intent:'Dating',lang:'French',c:'#14B8A6',likesBack:false}
+];
+const DAILY_LIKES = 20;
+
+// ---------- DEMO STATE (stored on this device only) ----------
+let db = JSON.parse(localStorage.getItem('gcc_demo') || 'null') || {user:null, likes:[], matches:{}, passes:[], blocked:[], reported:[], chats:{}, likeCount:{}};
+function save(){ localStorage.setItem('gcc_demo', JSON.stringify(db)); }
+const $ = id => document.getElementById(id);
+const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function age(dob){ const d=new Date(dob), n=new Date(); let a=n.getFullYear()-d.getFullYear(); if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate())) a--; return a; }
+function grad(c){ return 'background:linear-gradient(160deg,'+c+',#8B5CF6)'; }
+
+// ---------- SCREENS ----------
+function show(id){ ['welcome','signup','login','app'].forEach(s=>$(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); }
+function signup(){
+  const m=$('suMsg'); m.textContent='';
+  const name=$('suName').value.trim(), email=$('suEmail').value.trim(), pass=$('suPass').value, dob=$('suDob').value;
+  if(!name||!email||!pass||!dob||!$('suCity').value.trim()) return m.textContent='Please fill in every field.';
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return m.textContent='Please enter a valid email address.';
+  if(pass.length<8) return m.textContent='Password must be at least 8 characters.';
+  if(!dob) return m.textContent='Please enter your date of birth.';
+  if(age(dob)<18) return m.textContent='You must be 18 or older to use Ghana City Connect.';
+  db.user={name, email, pass, dob, gender:$('suGender').value, country:$('suCountry').value.trim(), city:$('suCity').value.trim(), lang:$('suLang').value, bio:'', interests:'', intent:'Long-term relationship'};
+  save(); enterApp();
+}
+function login(){
+  const m=$('liMsg');
+  if(!db.user || db.user.email!==$('liEmail').value.trim() || db.user.pass!==$('liPass').value) return m.textContent='Email or password is not correct on this device.';
+  enterApp();
+}
+function logout(){ show('welcome'); }
+function resetDemo(){ if(!confirm('Delete your demo account and all demo data on this device?')) return; localStorage.removeItem('gcc_demo'); db={user:null,likes:[],matches:{},passes:[],blocked:[],reported:[],chats:{},likeCount:{}}; show('welcome'); }
+
+function enterApp(){
+  show('app');
+  $('whoami').textContent = db.user ? db.user.name : '';
+  const cs=[...new Set(SAMPLES.map(s=>s.country))];
+  $('fCountry').innerHTML='<option value="">Any country</option>'+cs.map(c=>'<option>'+c+'</option>').join('');
+  $('myAvatar').textContent=(db.user.name[0]||'?').toUpperCase();
+  $('myName').textContent=db.user.name;
+  $('myInfo').textContent=age(db.user.dob)+' · '+db.user.city+', '+db.user.country;
+  $('myBio').value=db.user.bio||''; $('myInterests').value=db.user.interests||''; $('myIntent').value=db.user.intent;
+  $('darkToggle').checked = document.body.classList.contains('light')?false:true;
+  tab('discover');
+}
+
+function tab(t){
+  ['discover','likes','matches','messages','profile'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));
+  document.querySelectorAll('.navbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
+  if(t==='discover') renderCard();
+  if(t==='likes') renderLikes();
+  if(t==='matches') renderMatches();
+  if(t==='messages') renderMessages();
+}
+
+// ---------- DISCOVER ----------
+function candidates(){
+  const c=$('fCountry').value, a=$('fAge').value;
+  return SAMPLES.filter(p=>!db.passes.includes(p.id) && !db.likes.includes(p.id) && !db.blocked.includes(p.id) && !db.reported.includes(p.id)
+    && (!c||p.country===c) && (!a||(p.age>=+a.split('-')[0] && p.age<=+a.split('-')[1])));
+}
+let current=null;
+function renderCard(){
+  const left = DAILY_LIKES - (db.likeCount[todayKey()]||0);
+  $('likesLeft').textContent = 'Free likes left today: '+Math.max(0,left);
+  const list=candidates();
+  current = list[0]||null;
+  if(!current){ $('cardWrap').innerHTML='<div class="panel" style="text-align:center;width:100%;max-width:380px"><h2>No more profiles</h2><p class="muted">Change your filters, or check back later.</p></div>'; $('actions').classList.add('hidden'); return; }
+  $('actions').classList.remove('hidden');
+  $('cardWrap').innerHTML = `<div class="pcard"><div class="pavatar" style="${grad(current.c)}">${esc(current.name[0])}<span class="tag">${esc(current.city)}, ${esc(current.country)}</span></div>
+    <div class="pbody"><h3>${esc(current.name)}, ${current.age}</h3><p>${esc(current.bio)}</p>
+    <div class="chips">${current.interests.map(i=>'<span>'+esc(i)+'</span>').join('')}<span>Looking for: ${esc(current.intent)}</span><span>${esc(current.lang)}</span></div></div></div>`;
+}
+function todayKey(){ return new Date().toISOString().slice(0,10); }
+function swipe(liked){
+  if(!current) return;
+  if(liked){
+    const k=todayKey(); db.likeCount[k]=(db.likeCount[k]||0)+1;
+    if((db.likeCount[k])>DAILY_LIKES){ alert("You have used today's free likes. Come back tomorrow."); db.likeCount[k]--; return; }
+    db.likes.push(current.id);
+    if(current.likesBack && !db.matches[current.id]){
+      db.matches[current.id]={since:Date.now()}; db.chats[current.id]=db.chats[current.id]||[];
+      $('matchName').textContent=current.name; matchedId=current.id;
+      $('matchScreen').classList.remove('hidden');
+    }
+  } else db.passes.push(current.id);
+  save(); renderCard();
+}
+let matchedId=null;
+
+// ---------- LIKES / MATCHES ----------
+function renderLikes(){
+  const liked=SAMPLES.filter(p=>db.likes.includes(p.id));
+  $('likesList').innerHTML = liked.length ? liked.map(p=>`<div class="item"><div class="dot" style="${grad(p.c)}">${esc(p.name[0])}</div><div style="flex:1"><b>${esc(p.name)}</b><br/><small>${esc(p.city)}</small></div><small>${db.matches[p.id]?'Matched':'Waiting'}</small></div>`).join('') : '<p class="muted" style="padding:12px">You have not liked anyone yet.</p>';
+}
+function renderMatches(){
+  const ids=Object.keys(db.matches).filter(id=>!db.blocked.includes(id));
+  $('matchesList').innerHTML = ids.length ? ids.map(id=>{const p=SAMPLES.find(x=>x.id===id);return `<div class="item" style="cursor:pointer" onclick="openChatWith('${id}')"><div class="dot" style="${grad(p.c)}">${esc(p.name[0])}</div><div style="flex:1"><b>${esc(p.name)}</b><br/><small>${esc(p.city)} · ${esc(p.intent)}</small></div><small>Chat →</small></div>`}).join('') : '<p class="muted" style="padding:12px">No matches yet. Keep discovering.</p>';
+}
+
+// ---------- MESSAGES ----------
+let activeChat=null;
+function renderMessages(){
+  closeChat(false);
+  const ids=Object.keys(db.matches).filter(id=>!db.blocked.includes(id));
+  $('msgList').innerHTML = ids.length ? '<div class="panel list">'+ids.map(id=>{const p=SAMPLES.find(x=>x.id===id);const last=(db.chats[id]||[]).slice(-1)[0];return `<div class="item" style="cursor:pointer" onclick="openChatWith('${id}')"><div class="dot" style="${grad(p.c)}">${esc(p.name[0])}</div><div style="flex:1"><b>${esc(p.name)}</b><br/><small>${last?esc(last.text):'Say hello'}</small></div></div>`}).join('')+'</div>' : '<div class="panel"><p class="muted">Messages appear here once you match with someone.</p></div>';
+}
+function openChatWith(id){
+  if(!db.matches[id]) return;
+  $('matchScreen').classList.add('hidden');
+  tab('messages');
+  activeChat=id; const p=SAMPLES.find(x=>x.id===id);
+  $('chatName').textContent=p.name;
+  $('msgList').classList.add('hidden'); $('chatView').classList.remove('hidden'); document.body.classList.add('in-chat');
+  drawChat();
+}
+function closeChat(redraw=true){ activeChat=null; document.body.classList.remove('in-chat'); if($('chatView')) $('chatView').classList.add('hidden'); if($('msgList')) $('msgList').classList.remove('hidden'); if(redraw && $('tab-messages') && !$('tab-messages').classList.contains('hidden')) renderMessages(); }
+function drawChat(){
+  const msgs=db.chats[activeChat]||[];
+  $('bubbles').innerHTML = msgs.length ? msgs.map(m=>`<div class="b ${m.from==='me'?'me':'them'}">${esc(m.text)}<small>${new Date(m.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</small></div>`).join('') : '<p class="muted" style="text-align:center;font-size:13px">Say hello to start the conversation.</p>';
+  $('bubbles').scrollTop=$('bubbles').scrollHeight;
+}
+function sendMsg(){
+  const t=$('msgInput').value.trim(); if(!t||!activeChat) return;
+  db.chats[activeChat].push({from:'me',text:t,t:Date.now()}); $('msgInput').value=''; save(); drawChat();
+  setTimeout(()=>{ const replies=['Hi! Nice to meet you.','Haha, that made me smile 😊','What do you do for fun?','That sounds lovely. Tell me more!']; db.chats[activeChat].push({from:'them',text:replies[Math.floor(Math.random()*replies.length)],t:Date.now()}); save(); if(activeChat) drawChat(); },900);
+}
+function blockUser(){ if(!activeChat) return; if(!confirm('Block this person? You will no longer see each other.')) return; db.blocked.push(activeChat); save(); closeChat(); renderMessages(); }
+function reportUser(){ if(!activeChat) return; const r=prompt('Why are you reporting this person? (for example: harassment, scam, fake profile)'); if(!r) return; db.reported.push(activeChat); save(); alert('Thank you. Our safety team will review this report. The person has been hidden from you.'); closeChat(); renderMessages(); }
+
+// ---------- PROFILE ----------
+function saveProfile(){
+  db.user.bio=$('myBio').value.trim(); db.user.interests=$('myInterests').value.trim(); db.user.intent=$('myIntent').value;
+  save(); $('pMsg').textContent='Profile saved.';
+}
+function toggleDark(){ document.body.classList.toggle('light', !$('darkToggle').checked); }
+
+// ---------- START ----------
+if(db.user){ show('welcome'); } else show('welcome');
+</script>
+
+<script>
+// 3D tilt for the main discovery card (mouse and pen only)
+(function(){
+  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
+  const apply = (el, e) => {
+    const r = el.getBoundingClientRect();
+    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
+    el.style.transform = 'rotateX(' + (-y*10).toFixed(2) + 'deg) rotateY(' + (x*12).toFixed(2) + 'deg) translateZ(20px)';
+  };
+  document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.pcard'); if(c) apply(c, e); });
+  document.addEventListener('pointerout', e => { const c = e.target.closest && e.target.closest('.pcard'); if(c) c.style.transform=''; });
+})();
+</script>
+</body>
+</html>
