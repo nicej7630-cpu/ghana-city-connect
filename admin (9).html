@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1.0"/>
+<meta name="robots" content="noindex,nofollow"/>
+<title>Admin · Ghana City Connect</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Inter,Arial,sans-serif;background:#0B1020;color:#fff;min-height:100vh;padding:18px}
+h1{font-size:20px;background:linear-gradient(135deg,#FF4FA3,#8B5CF6);-webkit-background-clip:text;background-clip:text;color:transparent;margin-bottom:14px}
+.panel{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:18px;padding:18px;margin-bottom:16px}
+h2{font-size:16px;margin-bottom:10px}
+input{width:100%;padding:11px 12px;border-radius:10px;border:1px solid #2A3360;background:#151B33;color:#fff;margin:6px 0 10px;font:inherit}
+button{font:inherit;border:0;border-radius:999px;padding:9px 16px;font-weight:700;cursor:pointer;margin-right:6px}
+.ok{background:#16A34A;color:#fff}.no{background:#DC2626;color:#fff}.gr{background:linear-gradient(135deg,#FF4FA3,#8B5CF6);color:#fff}
+.card{border-top:1px solid #2A3360;padding:12px 0}
+.card:first-child{border-top:0}
+.muted{color:#9AA3C7;font-size:13px;line-height:1.5}
+.err{color:#FF8AB0;font-size:13px;margin-top:6px}
+.hidden{display:none}
+</style>
+</head>
+<body>
+<h1>Ghana City Connect · Admin</h1>
+
+<div id="loginBox" class="panel" style="max-width:420px">
+  <h2>Administrator sign-in</h2>
+  <input id="em" type="email" placeholder="Admin email"/>
+  <input id="pw" type="password" placeholder="Password"/>
+  <button class="gr" onclick="adminLogin()">Sign in</button>
+  <div id="loginErr" class="err"></div>
+</div>
+
+<div id="appBox" class="hidden">
+  <div class="panel">
+    <h2>Waiting for approval <span class="muted" id="pendCount"></span></h2>
+    <p class="muted">Check each person before approving. Approved members can appear in Discover. Only approve people who meet the 18+ rule and who look genuine.</p>
+    <div id="pending"></div>
+  </div>
+  <div class="panel">
+    <h2>Reports <span class="muted" id="repCount"></span></h2>
+    <div id="reports"></div>
+  </div>
+  <button class="no" onclick="adminLogout()">Sign out</button>
+</div>
+
+<script type="module">
+import { auth } from './gcc-db.js';
+import { signInWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { ADMIN_EMAIL, listPendingMembers, approveMember, rejectMember, listReports, suspendMember } from './gcc-admin.js';
+
+const $ = id => document.getElementById(id);
+const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+window.adminLogin = async () => {
+  $('loginErr').textContent = '';
+  try{
+    const cred = await signInWithEmailAndPassword(auth, $('em').value.trim(), $('pw').value);
+    if(cred.user.email !== ADMIN_EMAIL){ await signOut(auth); $('loginErr').textContent = 'This account is not an administrator.'; }
+  }catch(e){ $('loginErr').textContent = 'Sign-in failed. Check the email and password.'; }
+};
+window.adminLogout = () => signOut(auth);
+
+async function loadQueue(){
+  const list = await listPendingMembers();
+  $('pendCount').textContent = '(' + list.length + ')';
+  $('pending').innerHTML = list.length ? list.map(m => `
+    <div class="card">
+      <b>${esc(m.name)}</b> · ${esc(m.gender)} · ${esc(m.city)}, ${esc(m.country)} · ${esc(m.language)}
+      <div class="muted">Bio: ${esc(m.bio) || '—'} · Interests: ${esc(m.interests) || '—'} · Looking for: ${esc(m.intent)}</div>
+      <div style="margin-top:8px">
+        <button class="ok" onclick="act('approve','${esc(m.uid)}')">Approve</button>
+        <button class="no" onclick="act('reject','${esc(m.uid)}')">Reject</button>
+      </div>
+    </div>`).join('') : '<p class="muted">No one is waiting for approval.</p>';
+}
+async function loadReports(){
+  const list = await listReports();
+  $('repCount').textContent = '(' + list.length + ')';
+  $('reports').innerHTML = list.length ? list.map(r => `
+    <div class="card">
+      <b>Reported:</b> ${esc(r.reported)} <span class="muted">by ${esc(r.reporter)}</span>
+      <div class="muted">Reason: ${esc(r.reason)}</div>
+      <div style="margin-top:8px"><button class="no" onclick="act('suspend','${esc(r.reported)}')">Suspend this member</button></div>
+    </div>`).join('') : '<p class="muted">No reports.</p>';
+}
+window.act = async (what, uid) => {
+  try{
+    if(what === 'approve') await approveMember(uid);
+    if(what === 'reject') await rejectMember(uid);
+    if(what === 'suspend') await suspendMember(uid);
+    await loadQueue(); await loadReports();
+  }catch(e){ alert('Could not complete this action: ' + (e.message || e.code)); }
+};
+
+onAuthStateChanged(auth, async user => {
+  const ok = !!user && user.email === ADMIN_EMAIL;
+  $('loginBox').classList.toggle('hidden', ok);
+  $('appBox').classList.toggle('hidden', !ok);
+  if(ok){ await loadQueue(); await loadReports(); }
+});
+</script>
+</body>
+</html>
