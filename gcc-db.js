@@ -11,7 +11,7 @@ const firebaseConfig = {
   storageBucket: "ghana-city-connect.firebasestorage.app",
   messagingSenderId: "28685837626",
   appId: "1:28685837626:web:eb6fdce29ddca9e01d1c03",
-  measurementId: "G-RQHBY5H20Y"
+  measurementId: "G-RQHBY5G20Y"
 };
 
 const app = initializeApp(firebaseConfig);
