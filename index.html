@@ -5,124 +5,95 @@
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
 <title>Ghana City Connect · Meet. Connect. Discover Love.</title>
 <style>
-:root{--navy:#0B1020;--navy2:#151B33;--pink:#FF4FA3;--purple:#8B5CF6;--white:#FFFFFF;--muted:#9AA3C7;--card:#1A2142;--line:#2A3360}
+:root{--pink:#FF4FA3;--purple:#8B5CF6;--navy:#0B1020;--navy2:#151B33;--card:#1A2142;--line:#2A3360;--muted:#9AA3C7;--text:#EEF0FA}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font-family:Inter,Arial,sans-serif;background:var(--navy);color:var(--white);min-height:100vh}
-body.light{background:#F6F4FB;color:#1C1B2E}
-body.light .card,body.light .panel{background:#fff;color:#1C1B2E;border-color:#E6E1F2}
-body.light .muted{color:#6B6790}
-body.light .navbar{background:#fff;border-color:#E6E1F2}
-button{font:inherit;cursor:pointer;border:0}
+body{font-family:Inter,Arial,sans-serif;background:radial-gradient(1100px 650px at 12% -10%,rgba(255,79,163,.22),transparent 60%),radial-gradient(900px 600px at 95% 110%,rgba(139,92,246,.28),transparent 60%),var(--navy);color:var(--text);min-height:100vh;overflow-x:hidden}
+button,select,input,textarea{font:inherit}
+button{cursor:pointer;border:0}
 .hidden{display:none !important}
 .grad{background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff}
-.btn{padding:12px 20px;border-radius:999px;font-weight:700;font-size:15px}
+.btn{padding:13px 22px;border-radius:999px;font-weight:700;font-size:15px;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.grad{box-shadow:0 12px 26px rgba(255,79,163,.3)}
 .btn.ghost{background:transparent;border:1.5px solid var(--pink);color:var(--pink)}
-.wrap{max-width:460px;margin:0 auto;min-height:100vh;position:relative;padding-bottom:80px}
-@media(min-width:900px){.wrap{max-width:1000px}}
-/* welcome */
-.welcome{min-height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:30px;background:radial-gradient(circle at 20% 10%,rgba(255,79,163,.35),transparent 40%),radial-gradient(circle at 85% 90%,rgba(139,92,246,.35),transparent 40%),var(--navy)}
-.logo{width:84px;height:84px;border-radius:24px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin-bottom:18px;box-shadow:0 18px 40px rgba(255,79,163,.35)}
-.welcome h1{font-size:34px;font-weight:900;letter-spacing:-.5px}
-.welcome p{color:var(--muted);margin:10px 0 26px;font-size:16px}
-.photos{display:flex;gap:10px;margin-bottom:28px}
-.photos div{width:68px;height:90px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:20px;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.35)}
-.row{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
-select,input,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--navy2);color:var(--white);font:inherit}
-body.light select,body.light input,body.light textarea{background:#fff;color:#1C1B2E;border-color:#D8D2E8}
+.btn.small{padding:8px 14px;font-size:13px}
+.btn.danger{background:#DC2626;color:#fff}
+.wrap{max-width:460px;margin:0 auto;min-height:100vh;padding-bottom:90px;position:relative}
+@media(min-width:900px){.wrap{max-width:560px}}
+.panel{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),var(--card);border:1px solid var(--line);border-radius:24px;padding:22px;margin:14px 16px;box-shadow:0 22px 44px rgba(0,0,0,.35)}
 label{display:block;font-size:13px;color:var(--muted);margin:12px 0 6px;font-weight:600}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:22px;margin:16px}
-h2{font-size:22px;font-weight:800;margin-bottom:6px}
-.msg{color:#FF8AB0;font-size:13px;margin-top:8px;min-height:18px}
-/* top + nav */
+input,select,textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:var(--navy2);color:var(--text)}
+select option{background:var(--navy2)}
+textarea{min-height:90px;resize:vertical}
+.msg{font-size:13px;margin-top:10px;padding:10px 12px;border-radius:12px;display:none;line-height:1.5}
+.msg.err{display:block;color:#FFD1E6;background:rgba(255,79,163,.12);border:1px solid rgba(255,79,163,.4)}
+.msg.info{display:block;color:#E9E6FF;background:rgba(139,92,246,.18);border:1px solid rgba(139,92,246,.45)}
+.muted{color:var(--muted);font-size:14px;line-height:1.5}
+.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:480px){.row{grid-template-columns:1fr}}
+/* welcome */
+.welcome{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:30px 22px}
+.logo{width:88px;height:88px;border-radius:26px;display:flex;align-items:center;justify-content:center;font-size:38px;font-weight:900;margin-bottom:18px;box-shadow:0 22px 44px rgba(255,79,163,.4);animation:spin 8s ease-in-out infinite;transform-style:preserve-3d}
+@keyframes spin{0%,100%{transform:rotateY(-14deg) rotateX(8deg)}50%{transform:rotateY(14deg) rotateX(-8deg)}}
+.welcome h1{font-size:34px;font-weight:900;background:linear-gradient(135deg,#fff,#FFB3DA 70%,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
+.welcome p.tag{color:var(--muted);margin:10px 0 26px}
+.photos{display:flex;gap:12px;margin-bottom:30px;perspective:800px}
+.photos div{width:70px;height:94px;border-radius:18px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;box-shadow:0 14px 26px rgba(0,0,0,.4);transition:transform .5s}
+.photos div:nth-child(1){transform:rotateY(18deg) translateZ(-10px)}
+.photos div:nth-child(2){transform:translateZ(30px) scale(1.08)}
+.photos div:nth-child(3){transform:rotateY(-18deg) translateZ(-10px)}
+.stack{width:100%;max-width:320px;display:grid;gap:12px}
+/* top bar */
 .top{display:flex;justify-content:space-between;align-items:center;padding:16px 18px}
-.top b{font-size:18px;font-weight:900}
-.navbar{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:460px;display:flex;background:var(--navy2);border-top:1px solid var(--line);z-index:10}
-@media(min-width:900px){.navbar{max-width:1000px}}
-.navbar button{flex:1;background:none;color:var(--muted);padding:10px 2px 12px;font-size:11px;font-weight:700}
-.navbar button span{display:block;font-size:20px;margin-bottom:2px}
-.navbar button.on{color:var(--pink)}
+.top b{font-size:19px;font-weight:900;background:linear-gradient(135deg,#fff,#FFB3DA);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sm{background:none;color:var(--pink);font-weight:700;font-size:14px;padding:6px}
+/* nav */
+.nav{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:100%;max-width:560px;display:flex;background:rgba(21,27,51,.9);backdrop-filter:blur(16px);border-top:1px solid var(--line);z-index:20}
+.nav button{flex:1;background:none;color:var(--muted);padding:10px 2px 12px;font-size:11px;font-weight:700}
+.nav button span{display:block;font-size:20px;margin-bottom:2px}
+.nav button.on{color:var(--pink)}
+.nav button.on span{transform:translateY(-3px) scale(1.15);filter:drop-shadow(0 6px 10px rgba(255,79,163,.6));transition:transform .3s}
 /* discover */
-.filters{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 16px}
-.stack{padding:10px 16px;display:flex;justify-content:center}
-.pcard{width:100%;max-width:380px;border-radius:26px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 20px 40px rgba(0,0,0,.35);transition:transform .25s}
-.pavatar{height:300px;display:flex;align-items:center;justify-content:center;font-size:96px;font-weight:900;color:#fff;position:relative}
-.pavatar .tag{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.45);padding:6px 12px;border-radius:999px;font-size:13px;font-weight:700}
-.pbody{padding:18px}
-.pbody h3{font-size:22px;font-weight:800}
-.pbody p{color:var(--muted);font-size:14px;margin-top:6px;line-height:1.5}
-.chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
-.chips span{background:var(--navy2);border:1px solid var(--line);padding:5px 10px;border-radius:999px;font-size:12px;color:var(--white)}
-body.light .chips span{background:#F3F0FA;color:#1C1B2E}
-.actions{display:flex;justify-content:center;gap:24px;margin:16px 0}
-.actions button{width:64px;height:64px;border-radius:50%;font-size:26px;background:var(--card);border:1px solid var(--line);color:var(--white)}
-.actions .like{background:linear-gradient(135deg,var(--pink),var(--purple));border:0}
-.list .item{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid var(--line)}
-.dot{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:18px;flex-shrink:0}
+.filters{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:0 16px}
+.stage{padding:14px 16px;display:flex;justify-content:center}
+.pcard{width:100%;max-width:400px;border-radius:28px;overflow:hidden;background:var(--card);border:1px solid var(--line);box-shadow:0 26px 50px rgba(0,0,0,.45);transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.pavatar{height:290px;position:relative;display:flex;align-items:center;justify-content:center;background:linear-gradient(160deg,#FF4FA3,#8B5CF6)}
+.pavatar .initial{font-size:110px;font-weight:900;color:#fff;text-shadow:0 10px 30px rgba(0,0,0,.25)}
+.pavatar .loc{position:absolute;left:14px;bottom:14px;background:rgba(0,0,0,.5);color:#fff;padding:7px 13px;border-radius:999px;font-size:13px;font-weight:700}
+.pbody{padding:20px 20px 22px}
+.pbody h3{font-size:24px;font-weight:900;color:#fff}
+.pbody .bio{color:#C7CCE6;font-size:15px;margin-top:8px;line-height:1.55}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+.chips span{background:var(--navy2);border:1px solid var(--line);padding:6px 11px;border-radius:999px;font-size:12px;color:var(--text)}
+.actions{display:flex;justify-content:center;gap:26px;margin:14px 0}
+.actions button{width:68px;height:68px;border-radius:50%;font-size:27px;background:var(--card);border:1px solid var(--line);color:#fff;box-shadow:0 14px 28px rgba(0,0,0,.4);transition:transform .25s}
+.actions button:hover{transform:translateY(-4px) scale(1.06)}
+.actions .like{background:linear-gradient(135deg,var(--pink),var(--purple));border:0;box-shadow:0 14px 30px rgba(255,79,163,.45)}
+.empty{text-align:center;padding:30px 20px}
+/* lists */
+.item{display:flex;align-items:center;gap:12px;padding:12px 4px;border-bottom:1px solid var(--line);cursor:pointer}
+.item:last-child{border-bottom:0}
+.dot{width:50px;height:50px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:900;color:#fff;font-size:18px;flex-shrink:0;background:linear-gradient(160deg,#FF4FA3,#8B5CF6);box-shadow:0 10px 20px rgba(0,0,0,.35)}
 .item small{color:var(--muted)}
-.match{position:fixed;inset:0;background:rgba(5,7,16,.92);display:flex;align-items:center;justify-content:center;z-index:30;padding:20px}
-.match .box{text-align:center;max-width:360px}
-.match h2{font-size:34px;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;color:transparent}
+/* match */
+.match{position:fixed;inset:0;background:radial-gradient(circle at 50% 40%,rgba(255,79,163,.35),rgba(5,7,16,.96) 60%);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.match .box{text-align:center;max-width:360px;animation:pop .6s cubic-bezier(.2,.9,.3,1.3)}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+.match h2{font-size:36px;font-weight:900;background:linear-gradient(135deg,var(--pink),var(--purple));-webkit-background-clip:text;background-clip:text;color:transparent}
 /* chat */
-.chat{display:flex;flex-direction:column;height:calc(100vh - 150px);padding:0 16px}
-body.in-chat .navbar{display:none}
-body.in-chat .chat{height:calc(100vh - 130px)}
-.bubbles{flex:1;overflow:auto;padding:10px 0;display:flex;flex-direction:column;gap:8px}
-.b{max-width:78%;padding:10px 14px;border-radius:18px;font-size:14px;line-height:1.4}
+.chatbox{display:flex;flex-direction:column;height:calc(100vh - 160px);padding:0 16px}
+.bubbles{flex:1;overflow:auto;display:flex;flex-direction:column;gap:9px;padding:8px 0}
+.b{max-width:78%;padding:10px 14px;border-radius:18px;font-size:15px;line-height:1.4;word-wrap:break-word;animation:rise .3s ease}
+@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
 .b.me{align-self:flex-end;background:linear-gradient(135deg,var(--pink),var(--purple));color:#fff;border-bottom-right-radius:6px}
 .b.them{align-self:flex-start;background:var(--card);border:1px solid var(--line);border-bottom-left-radius:6px}
-.b small{display:block;font-size:10px;opacity:.7;margin-top:4px}
 .compose{display:flex;gap:8px;padding:10px 0}
 .compose input{flex:1}
-.sm{background:none;color:var(--pink);font-weight:700;font-size:13px;padding:6px}
-.notice{background:rgba(255,79,163,.12);border:1px solid rgba(255,79,163,.35);color:#FFD1E6;padding:10px 12px;border-radius:12px;font-size:12px;margin:10px 16px;line-height:1.5}
-body.light .notice{color:#7A2456}
+.safety{background:rgba(255,79,163,.1);border:1px solid rgba(255,79,163,.3);color:#FFD1E6;padding:10px 12px;border-radius:12px;font-size:12px;margin:8px 16px;line-height:1.5}
 .toggle{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);font-size:15px}
-
-/* ===== PREMIUM 3D LAYER ===== */
-body{background:radial-gradient(1200px 700px at 15% -10%,rgba(255,79,163,.22),transparent 60%),radial-gradient(900px 600px at 95% 110%,rgba(139,92,246,.28),transparent 60%),#0B1020 !important;perspective:1200px}
-body.light{background:radial-gradient(1200px 700px at 15% -10%,rgba(255,79,163,.12),transparent 60%),#F6F4FB !important}
-.welcome{overflow:hidden}
-.welcome::before,.welcome::after{content:"";position:absolute;border-radius:50%;filter:blur(40px);z-index:0;animation:float 9s ease-in-out infinite}
-.welcome::before{width:320px;height:320px;background:rgba(255,79,163,.35);top:-80px;left:-80px}
-.welcome::after{width:360px;height:360px;background:rgba(139,92,246,.35);bottom:-100px;right:-100px;animation-delay:-4s}
-.welcome>*{position:relative;z-index:1}
-@keyframes float{0%,100%{transform:translate(0,0) scale(1)}50%{transform:translate(20px,-18px) scale(1.06)}}
-.logo{transform-style:preserve-3d;animation:spin3d 8s ease-in-out infinite;border:1px solid rgba(255,255,255,.25)}
-@keyframes spin3d{0%,100%{transform:rotateY(-12deg) rotateX(8deg)}50%{transform:rotateY(12deg) rotateX(-8deg)}}
-.welcome h1{background:linear-gradient(135deg,#fff 30%,#FFB3DA 70%,#C4B5FD);-webkit-background-clip:text;background-clip:text;color:transparent}
-.photos{perspective:800px;margin-bottom:34px}
-.photos div{transform-style:preserve-3d;transition:transform .5s;border:1px solid rgba(255,255,255,.3)}
-.photos div:nth-child(1){transform:rotateY(18deg) translateZ(-10px) translateX(10px)}
-.photos div:nth-child(2){transform:translateZ(30px) scale(1.08)}
-.photos div:nth-child(3){transform:rotateY(-18deg) translateZ(-10px) translateX(-10px)}
-.photos div:hover{transform:translateZ(60px) scale(1.12)}
-.btn{transition:transform .25s,box-shadow .25s;box-shadow:0 10px 24px rgba(255,79,163,.25)}
-.btn:hover{transform:translateY(-2px) scale(1.02);box-shadow:0 16px 32px rgba(255,79,163,.4)}
-.btn.ghost{box-shadow:none;background:rgba(255,255,255,.04);backdrop-filter:blur(6px)}
-.panel{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02)),var(--card);backdrop-filter:blur(14px);box-shadow:0 24px 50px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.08);border-radius:26px}
-.top{backdrop-filter:blur(10px)}
-.navbar{background:rgba(21,27,51,.82);backdrop-filter:blur(16px);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
-.navbar button.on span{transform:translateY(-3px) scale(1.15);filter:drop-shadow(0 6px 10px rgba(255,79,163,.6));transition:transform .3s}
-.navbar button span{transition:transform .3s}
-.pcard{transform-style:preserve-3d;transition:transform .35s cubic-bezier(.2,.8,.2,1),box-shadow .35s;border:1px solid rgba(255,255,255,.12);will-change:transform}
-.pcard:hover{box-shadow:0 40px 60px -20px rgba(255,79,163,.35),0 20px 30px -10px rgba(0,0,0,.5)}
-.pavatar{transform:translateZ(40px);background-size:200% 200%;animation:shimmer 10s ease infinite}
-@keyframes shimmer{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-.pavatar::after{content:"";position:absolute;inset:auto 0 0 0;height:90px;background:linear-gradient(transparent,rgba(11,16,32,.85))}
-.pbody{transform:translateZ(20px);position:relative}
-.pbody h3{background:linear-gradient(135deg,#fff,#FFD1E6);-webkit-background-clip:text;background-clip:text;color:transparent}
-.actions button{transition:transform .25s,box-shadow .25s;box-shadow:0 12px 24px rgba(0,0,0,.35)}
-.actions button:hover{transform:translateY(-4px) scale(1.06)}
-.actions .like{box-shadow:0 14px 30px rgba(255,79,163,.45)}
-.match{background:radial-gradient(circle at 50% 40%,rgba(255,79,163,.35),rgba(5,7,16,.96) 60%)}
-.match .box{transform-style:preserve-3d;animation:popin .6s cubic-bezier(.2,.9,.3,1.3)}
-@keyframes popin{0%{transform:translateZ(-200px) scale(.6);opacity:0}100%{transform:translateZ(0) scale(1);opacity:1}}
-.b.me{box-shadow:0 10px 22px rgba(255,79,163,.3)}
-.b{animation:rise .35s ease}
-@keyframes rise{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
-.dot{box-shadow:0 10px 20px rgba(0,0,0,.35),inset 0 2px 0 rgba(255,255,255,.25)}
-.item{transition:background .2s,transform .2s}
-.item:hover{background:rgba(255,255,255,.04);transform:translateX(4px)}
+.toast{position:fixed;left:50%;bottom:100px;transform:translateX(-50%);background:var(--card);border:1px solid var(--line);padding:12px 18px;border-radius:14px;font-size:14px;z-index:60;display:none;max-width:90%;box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.legal{font-size:12px;color:var(--muted);text-align:center;margin:18px 16px 0}
+.legal a{color:#FF8AC4}
 </style>
 </head>
 <body>
@@ -131,122 +102,103 @@ body.light{background:radial-gradient(1200px 700px at 15% -10%,rgba(255,79,163,.
 <section id="welcome" class="welcome">
   <div class="logo grad">GC</div>
   <h1>Ghana City Connect</h1>
-  <p>Meet. Connect. Discover Love.</p>
-  <div class="photos">
-    <div style="background:linear-gradient(160deg,#FF4FA3,#8B5CF6)">A</div>
-    <div style="background:linear-gradient(160deg,#8B5CF6,#3B82F6)">K</div>
-    <div style="background:linear-gradient(160deg,#FF7AB8,#FF4FA3)">N</div>
-  </div>
-  <div style="width:100%;max-width:320px">
-    <label for="wlLang">Language</label>
-    <select id="wlLang"><option>English</option><option>Français</option><option>Español</option><option>Português</option><option>العربية</option><option>Deutsch</option><option>Kiswahili</option><option>Hausa</option><option>Yorùbá</option><option>Twi</option></select>
-    <label for="wlCountry">Country</label>
-    <select id="wlCountry"><option>Ghana</option><option>Nigeria</option><option>South Africa</option><option>United States</option><option>United Kingdom</option><option>Canada</option><option>Other</option></select>
-    <div class="row" style="margin-top:22px"><button class="btn grad" style="width:100%" onclick="show('signup')">Sign up</button></div>
-    <div class="row"><button class="btn ghost" style="width:100%" onclick="show('login')">Log in</button></div>
-    <p style="font-size:12px;margin-top:18px">Members must be 18 or older. Only approved members appear to each other.</p>
+  <p class="tag">Meet. Connect. Discover Love.</p>
+  <div class="photos"><div style="background:linear-gradient(160deg,#FF4FA3,#8B5CF6)">A</div><div style="background:linear-gradient(160deg,#8B5CF6,#3B82F6)">K</div><div style="background:linear-gradient(160deg,#FF7AB8,#FF4FA3)">N</div></div>
+  <div class="stack">
+    <button class="btn grad" onclick="go('signup')">Sign up</button>
+    <button class="btn ghost" onclick="go('login')">Log in</button>
+    <p class="legal">Members must be 18 or older. By using the service you agree to our <a href="privacy.html" target="_blank">Privacy notice</a>.</p>
   </div>
 </section>
 
 <!-- SIGN UP -->
 <section id="signup" class="hidden wrap">
-  <div class="top"><button class="sm" onclick="show('welcome')">← Back</button><b>Create account</b><span></span></div>
+  <div class="top"><button class="sm" onclick="go('welcome')">← Back</button><b>Create account</b><span style="width:40px"></span></div>
   <div class="panel">
-    <label>Full name</label><input id="suName"/>
-    <label>Email address</label><input id="suEmail" type="email"/>
-    <label>Password (at least 8 characters)</label><input id="suPass" type="password"/>
-    <label>Date of birth</label><input id="suDob" type="date"/>
-    <label>Gender</label><select id="suGender"><option value="">Choose one</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Prefer to self-describe</option></select>
-    <label>Country</label><input id="suCountry" placeholder="Type your country" autocomplete="off"/>
-    <label>City</label><input id="suCity" placeholder="e.g. Accra"/>
-    <label>Preferred language</label><select id="suLang"><option value="">Choose one</option><option>English</option><option>French</option><option>Spanish</option><option>Portuguese</option><option>Arabic</option><option>German</option><option>Swahili</option><option>Hausa</option><option>Yoruba</option><option>Twi</option></select>
-    <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-top:14px;color:#E6E9F5"><input type="checkbox" id="suConsent" style="width:auto;margin-top:3px"/><span>I confirm I am 18 or older, and I agree to the <a href="privacy.html" target="_blank" style="color:#FF8AC4">Privacy notice</a> and community guidelines.</span></label>
-    <button class="btn grad" style="width:100%" onclick="signup()">Create account</button>
+    <label>Full name *</label><input id="suName" autocomplete="name"/>
+    <label>Email address *</label><input id="suEmail" type="email" autocomplete="email"/>
+    <label>Password (at least 8 characters) *</label><input id="suPass" type="password" autocomplete="new-password"/>
+    <label>Date of birth *</label><input id="suDob" type="date"/>
+    <label>Gender *</label>
+    <select id="suGender"><option value="">Choose one</option><option>Woman</option><option>Man</option><option>Non-binary</option><option>Prefer to self-describe</option></select>
+    <label>Country *</label><input id="suCountry" placeholder="Type your country"/>
+    <label>City *</label><input id="suCity" placeholder="Type your city"/>
+    <label>Preferred language *</label>
+    <select id="suLang"><option value="">Choose one</option><option>English</option><option>French</option><option>Spanish</option><option>Portuguese</option><option>Arabic</option><option>German</option><option>Kiswahili</option><option>Hausa</option><option>Yoruba</option><option>Twi</option></select>
+    <label style="display:flex;gap:10px;align-items:flex-start;font-size:13px;margin-top:16px;color:var(--text)">
+      <input type="checkbox" id="suConsent" style="width:auto;margin-top:3px"/>
+      <span>I confirm I am 18 or older, and I agree to the <a href="privacy.html" target="_blank" style="color:#FF8AC4">Privacy notice</a> and community guidelines.</span></label>
+    <button class="btn grad" style="width:100%;margin-top:16px" onclick="doSignup()">Create account</button>
     <div id="suMsg" class="msg"></div>
   </div>
 </section>
 
 <!-- LOG IN -->
 <section id="login" class="hidden wrap">
-  <div class="top"><button class="sm" onclick="show('welcome')">← Back</button><b>Log in</b><span></span></div>
+  <div class="top"><button class="sm" onclick="go('welcome')">← Back</button><b>Log in</b><span style="width:40px"></span></div>
   <div class="panel">
-    <label>Email address</label><input id="liEmail" type="email"/>
-    <label>Password</label><input id="liPass" type="password"/>
-    <button class="btn grad" style="width:100%;margin-top:16px" onclick="login()">Log in</button>
+    <label>Email address</label><input id="liEmail" type="email" autocomplete="email"/>
+    <label>Password</label><input id="liPass" type="password" autocomplete="current-password"/>
+    <button class="btn grad" style="width:100%;margin-top:16px" onclick="doLogin()">Log in</button>
     <div id="liMsg" class="msg"></div>
-    <p style="font-size:13px;margin-top:10px"><a href="#" onclick="forgot();return false;" style="color:var(--pink)">Forgot password?</a> · <a href="#" onclick="resend();return false;" style="color:var(--pink)">Resend verification email</a></p>
-    <p class="muted" style="font-size:12px;margin-top:14px">Preview: log in with the account you created on this device.</p>
+    <p style="font-size:13px;margin-top:14px"><a href="#" onclick="forgot();return false;" style="color:#FF8AC4">Forgot password?</a> · <a href="#" onclick="resend();return false;" style="color:#FF8AC4">Resend verification email</a></p>
   </div>
 </section>
 
 <!-- APP -->
-<section id="app" class="hidden">
+<section id="app" class="hidden wrap">
   <div class="top"><b>Ghana City Connect</b><span id="whoami" class="muted" style="font-size:13px"></span></div>
 
-  <!-- DISCOVER -->
-  <div id="tab-discover" class="tab">
+  <div id="tabDiscover">
     <div class="filters">
-      <select id="fCountry" onchange="renderCard()"><option value="">Any country</option></select>
-      <select id="fAge" onchange="renderCard()"><option value="">Any age</option><option value="18-25">18–25</option><option value="26-35">26–35</option><option value="36-50">36–50</option></select>
+      <select id="fCountry" onchange="renderNext()"><option value="">Any country</option></select>
+      <select id="fAge" onchange="renderNext()"><option value="">Any age</option><option value="18-25">18–25</option><option value="26-35">26–35</option><option value="36-50">36–50</option><option value="51-99">51+</option></select>
     </div>
-    <div class="stack"><div id="cardWrap"></div></div>
+    <div class="stage"><div id="cardWrap" style="width:100%;display:flex;justify-content:center"></div></div>
     <div class="actions" id="actions">
-      <button onclick="swipe(false)" aria-label="Pass">✕</button>
-      <button class="like" onclick="swipe(true)" aria-label="Like">♥</button>
+      <button onclick="passCurrent()" aria-label="Pass">✕</button>
+      <button class="like" onclick="likeCurrent()" aria-label="Like">♥</button>
     </div>
-    <p class="muted" style="text-align:center;font-size:12px" id="likesLeft"></p>
+    <p class="muted" style="text-align:center;font-size:13px" id="likesLeft"></p>
   </div>
 
-  <!-- LIKES -->
-  <div id="tab-likes" class="tab hidden">
-    <div class="top"><b>Your likes</b></div>
-    <div class="panel list"><div id="likesList"></div></div>
+  <div id="tabLikes" class="hidden">
+    <div class="panel"><h2 style="font-size:18px;margin-bottom:8px">Liked you</h2><div id="likedYou"></div></div>
+    <div class="panel"><h2 style="font-size:18px;margin-bottom:8px">You liked</h2><div id="youLiked"></div></div>
   </div>
 
-  <!-- MATCHES -->
-  <div id="tab-matches" class="tab hidden">
-    <div class="top"><b>Matches</b></div>
-    <div class="panel list"><div id="matchesList"></div></div>
-  </div>
+  <div id="tabMatches" class="hidden"><div class="panel"><h2 style="font-size:18px;margin-bottom:8px">Your matches</h2><div id="matchList"></div></div></div>
 
-  <!-- MESSAGES -->
-  <div id="tab-messages" class="tab hidden">
+  <div id="tabMessages" class="hidden">
     <div id="msgList"></div>
     <div id="chatView" class="hidden">
-      <div class="top"><button class="sm" onclick="closeChat()">← Matches</button><b id="chatName"></b><span><button class="sm" onclick="reportUser()">Report</button> <button class="sm" onclick="blockUser()">Block</button></span></div>
-      <div class="notice">Demo chat. Replies are scripted, not from real people. Never share bank details or passwords.</div>
-      <div class="chat"><div class="bubbles" id="bubbles"></div>
-        <div class="compose"><input id="msgInput" placeholder="Write a message" onkeydown="if(event.key==='Enter')sendMsg()"/><button class="btn grad" onclick="sendMsg()">Send</button></div></div>
+      <div class="top"><button class="sm" onclick="closeChat()">← Matches</button><b id="chatName"></b><span><button class="btn small ghost" onclick="reportCurrent()">Report</button> <button class="btn small danger" onclick="blockCurrent()">Block</button></span></div>
+      <div class="safety">Never share bank details, passwords or one-time codes. Never send money to someone you met here.</div>
+      <div class="chatbox"><div class="bubbles" id="bubbles"></div>
+        <div class="compose"><input id="msgInput" placeholder="Write a message" maxlength="1000" onkeydown="if(event.key==='Enter')sendMessage()"/><button class="btn grad small" onclick="sendMessage()">Send</button></div></div>
     </div>
   </div>
 
-  <!-- PROFILE -->
-  <div id="tab-profile" class="tab hidden">
-    <div class="top"><b>Your profile</b></div>
+  <div id="tabProfile" class="hidden">
     <div class="panel">
-      <div class="dot grad" style="width:96px;height:96px;font-size:34px;margin:0 auto 12px" id="myAvatar">?</div>
-      <h2 id="myName" style="text-align:center"></h2>
-      <p class="muted" id="myInfo" style="text-align:center;font-size:14px"></p>
-      <label>Bio</label><textarea id="myBio" rows="3" placeholder="Tell people about yourself"></textarea>
-      <label>Interests (comma separated)</label><input id="myInterests" placeholder="music, travel, cooking"/>
-      <label>I am looking for</label><select id="myIntent"><option>Long-term relationship</option><option>Dating</option><option>Friendship</option><option>Not sure yet</option></select>
-      <button class="btn grad" style="width:100%;margin-top:14px" onclick="saveProfile()">Save profile</button>
+      <div class="dot" id="myAvatar" style="width:96px;height:96px;font-size:36px;margin:0 auto 12px"></div>
+      <h2 id="myName" style="text-align:center;font-size:22px"></h2>
+      <p class="muted" id="myInfo" style="text-align:center"></p>
+      <label>Bio</label><textarea id="myBio" maxlength="500" placeholder="Tell people about yourself"></textarea>
+      <label>Interests (comma separated)</label><input id="myInterests" maxlength="200" placeholder="music, travel, cooking"/>
+      <label>I am looking for</label>
+      <select id="myIntent"><option>Long-term relationship</option><option>Dating</option><option>Friendship</option><option>Not sure yet</option></select>
+      <button class="btn grad" style="width:100%;margin-top:16px" onclick="saveProfile()">Save profile</button>
       <div id="pMsg" class="msg"></div>
     </div>
     <div class="panel">
-      <div class="toggle"><span>Dark mode</span><input type="checkbox" id="darkToggle" onchange="toggleDark()" style="width:auto"/></div>
-      <div class="toggle"><span>Show my city to matches</span><input type="checkbox" checked style="width:auto"/></div>
-      <div class="toggle"><span>Notifications for new matches</span><input type="checkbox" checked style="width:auto"/></div>
-      <button class="btn ghost" style="width:100%;margin-top:16px" onclick="resetDemo()">Delete account and demo data</button>
-      <button class="btn ghost" style="width:100%;margin-top:10px" onclick="logout()">Log out</button>
+      <div class="toggle"><span>Log out</span><button class="btn small ghost" onclick="doLogout()">Log out</button></div>
+      <div class="toggle" style="border:0"><span>Delete my account</span><button class="btn small danger" onclick="deleteMyAccount()">Delete</button></div>
     </div>
-    <div class="panel" style="font-size:13px;color:var(--muted)">
-      <b style="color:var(--white)">Safety</b>
-      <p style="margin-top:8px">Never share bank details, passwords or one-time codes. Report anyone who asks for money. Members must be 18 or older.</p>
-    </div>
+    <div class="legal">Safety: report anyone who asks for money or personal bank details. <a href="privacy.html" target="_blank">Privacy notice</a></div>
   </div>
 
-  <nav class="navbar">
+  <nav class="nav">
     <button class="on" data-t="discover" onclick="tab('discover')"><span>🔥</span>Discover</button>
     <button data-t="likes" onclick="tab('likes')"><span>♥</span>Likes</button>
     <button data-t="matches" onclick="tab('matches')"><span>✦</span>Matches</button>
@@ -255,395 +207,367 @@ body.light{background:radial-gradient(1200px 700px at 15% -10%,rgba(255,79,163,.
   </nav>
 </section>
 
-<!-- MATCH CELEBRATION -->
-<div id="matchScreen" class="match hidden" onclick="this.classList.add('hidden')">
+<!-- MATCH SCREEN -->
+<div id="matchModal" class="match hidden" onclick="if(event.target===this)closeMatch()">
   <div class="box">
     <h2>It's a match!</h2>
-    <p style="margin:12px 0 22px">You and <b id="matchName"></b> liked each other.</p>
-    <button class="btn grad" onclick="event.stopPropagation();openChatWith(window.matchedUid)">Start conversation</button>
-    <div style="margin-top:12px"><button class="btn ghost" onclick="event.stopPropagation();document.getElementById('matchScreen').classList.add('hidden')">Keep discovering</button></div>
+    <p style="margin:12px 0 22px;color:#EEF0FA">You and <b id="matchName"></b> liked each other.</p>
+    <button class="btn grad" style="width:100%" onclick="startChatFromMatch()">Start conversation</button>
+    <div style="margin-top:12px"><button class="btn ghost" style="width:100%" onclick="closeMatch()">Keep discovering</button></div>
   </div>
 </div>
 
-<script>
-// ---------- SAMPLE PROFILES (fictional, no real people) ----------
-const SAMPLES = [
-  {id:'s1',name:'Ama',age:27,country:'Ghana',city:'Accra',bio:'Coffee lover, weekend hiker, loves a good conversation.',interests:['hiking','coffee','music'],intent:'Long-term relationship',lang:'English',c:'#FF4FA3',likesBack:true},
-  {id:'s2',name:'Kofi',age:31,country:'Ghana',city:'Kumasi',bio:'Architect who cooks too much jollof. Looking for my travel partner.',interests:['travel','cooking','football'],intent:'Dating',lang:'English',c:'#8B5CF6',likesBack:false},
-  {id:'s3',name:'Zanele',age:29,country:'South Africa',city:'Cape Town',bio:'Photographer, ocean swimmer, always up for a sunrise.',interests:['photography','swimming','art'],intent:'Long-term relationship',lang:'English',c:'#3B82F6',likesBack:true},
-  {id:'s4',name:'Chinedu',age:34,country:'Nigeria',city:'Lagos',bio:'Software engineer and amateur drummer. Good food, better company.',interests:['music','tech','food'],intent:'Friendship',lang:'English',c:'#10B981',likesBack:false},
-  {id:'s5',name:'Sophie',age:26,country:'United Kingdom',city:'London',bio:'Books, bikes and bad puns. Tell me your favourite film.',interests:['books','cycling','film'],intent:'Dating',lang:'English',c:'#F59E0B',likesBack:true},
-  {id:'s6',name:'Lucas',age:33,country:'Canada',city:'Toronto',bio:'Chef in training. I make the best pancakes on Sundays.',interests:['cooking','travel','yoga'],intent:'Long-term relationship',lang:'English',c:'#EF4444',likesBack:false},
-  {id:'s7',name:'Mariam',age:24,country:'Nigeria',city:'Abuja',bio:'Medical student, dancer, looking for genuine people.',interests:['dance','reading','fitness'],intent:'Dating',lang:'Hausa',c:'#EC4899',likesBack:true},
-  {id:'s8',name:'Emeka',age:38,country:'United States',city:'Houston',bio:'Dad of two, loves basketball and slow Saturday mornings.',interests:['sports','family','music'],intent:'Long-term relationship',lang:'English',c:'#0EA5E9',likesBack:false},
-  {id:'s9',name:'Adwoa',age:22,country:'Ghana',city:'Takoradi',bio:'Final-year law student. Fashion, poetry and good debates.',interests:['fashion','poetry','debate'],intent:'Friendship',lang:'Twi',c:'#A855F7',likesBack:true},
-  {id:'s10',name:'Julien',age:30,country:'France',city:'Paris',bio:'Bakery owner who believes in slow mornings and fast bikes.',interests:['bread','cycling','wine'],intent:'Dating',lang:'French',c:'#14B8A6',likesBack:false}
-];
-const DAILY_LIKES = 20;
-
-// ---------- DEMO STATE (stored on this device only) ----------
-let db = JSON.parse(localStorage.getItem('gcc_demo') || 'null') || {user:null, likes:[], matches:{}, passes:[], blocked:[], reported:[], chats:{}, likeCount:{}};
-function save(){ localStorage.setItem('gcc_demo', JSON.stringify(db)); }
-const $ = id => document.getElementById(id);
-const esc = v => String(v==null?'':v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function age(dob){ const d=new Date(dob), n=new Date(); let a=n.getFullYear()-d.getFullYear(); if(n<new Date(n.getFullYear(),d.getMonth(),d.getDate())) a--; return a; }
-function grad(c){ return 'background:linear-gradient(160deg,'+c+',#8B5CF6)'; }
-
-// ---------- SCREENS ----------
-function show(id){ ['welcome','signup','login','app'].forEach(s=>$(s).classList.toggle('hidden', s!==id)); window.scrollTo(0,0); }
-function signupDemoRetired(){
-  const m=$('suMsg'); m.textContent='';
-  const name=$('suName').value.trim(), email=$('suEmail').value.trim(), pass=$('suPass').value, dob=$('suDob').value;
-  if(!name||!email||!pass||!dob||!$('suCity').value.trim()) return m.textContent='Please fill in every field.';
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) return m.textContent='Please enter a valid email address.';
-  if(pass.length<8) return m.textContent='Password must be at least 8 characters.';
-  if(!dob) return m.textContent='Please enter your date of birth.';
-  if(age(dob)<18) return m.textContent='You must be 18 or older to use Ghana City Connect.';
-  db.user={name, email, pass, dob, gender:$('suGender').value, country:$('suCountry').value.trim(), city:$('suCity').value.trim(), lang:$('suLang').value, bio:'', interests:'', intent:'Long-term relationship'};
-  save(); enterApp();
-}
-function loginDemoRetired(){
-  const m=$('liMsg');
-  if(!db.user || db.user.email!==$('liEmail').value.trim() || db.user.pass!==$('liPass').value) return m.textContent='Email or password is not correct on this device.';
-  enterApp();
-}
-function logout(){ show('welcome'); }
-function resetDemo(){ if(!confirm('Delete your demo account and all demo data on this device?')) return; localStorage.removeItem('gcc_demo'); db={user:null,likes:[],matches:{},passes:[],blocked:[],reported:[],chats:{},likeCount:{}}; show('welcome'); }
-
-function enterApp(){
-  show('app');
-  $('whoami').textContent = db.user ? db.user.name : '';
-  const cs=[...new Set(SAMPLES.map(s=>s.country))];
-  $('fCountry').innerHTML='<option value="">Any country</option>'+cs.map(c=>'<option>'+c+'</option>').join('');
-  $('myAvatar').textContent=(db.user.name[0]||'?').toUpperCase();
-  $('myName').textContent=db.user.name;
-  $('myInfo').textContent=age(db.user.dob)+' · '+db.user.city+', '+db.user.country;
-  $('myBio').value=db.user.bio||''; $('myInterests').value=db.user.interests||''; $('myIntent').value=db.user.intent;
-  $('darkToggle').checked = document.body.classList.contains('light')?false:true;
-  tab('discover');
-}
-
-function tab(t){
-  ['discover','likes','matches','messages','profile'].forEach(x=>$('tab-'+x).classList.toggle('hidden',x!==t));
-  document.querySelectorAll('.navbar button').forEach(b=>b.classList.toggle('on',b.dataset.t===t));
-  if(t==='discover') renderCard();
-  if(t==='likes') renderLikes();
-  if(t==='matches') renderMatches();
-  if(t==='messages') renderMessages();
-}
-
-// ---------- DISCOVER ----------
-function candidates(){
-  const c=$('fCountry').value, a=$('fAge').value;
-  return SAMPLES.filter(p=>!db.passes.includes(p.id) && !db.likes.includes(p.id) && !db.blocked.includes(p.id) && !db.reported.includes(p.id)
-    && (!c||p.country===c) && (!a||(p.age>=+a.split('-')[0] && p.age<=+a.split('-')[1])));
-}
-let current=null;
-function renderCard(){
-  const left = DAILY_LIKES - (db.likeCount[todayKey()]||0);
-  $('likesLeft').textContent = 'Free likes left today: '+Math.max(0,left);
-  const list=candidates();
-  current = list[0]||null;
-  if(!current){ $('cardWrap').innerHTML='<div class="panel" style="text-align:center;width:100%;max-width:380px"><h2>No more profiles</h2><p class="muted">Change your filters, or check back later.</p></div>'; $('actions').classList.add('hidden'); return; }
-  $('actions').classList.remove('hidden');
-  $('cardWrap').innerHTML = `<div class="pcard"><div class="pavatar" style="${grad(current.c)}">${esc(current.name[0])}<span class="tag">${esc(current.city)}, ${esc(current.country)}</span></div>
-    <div class="pbody"><h3>${esc(current.name)}, ${current.age}</h3><p>${esc(current.bio)}</p>
-    <div class="chips">${current.interests.map(i=>'<span>'+esc(i)+'</span>').join('')}<span>Looking for: ${esc(current.intent)}</span><span>${esc(current.lang)}</span></div></div></div>`;
-}
-function todayKey(){ return new Date().toISOString().slice(0,10); }
-function swipe(liked){
-  if(!current) return;
-  if(liked){
-    const k=todayKey(); db.likeCount[k]=(db.likeCount[k]||0)+1;
-    if((db.likeCount[k])>DAILY_LIKES){ alert("You have used today's free likes. Come back tomorrow."); db.likeCount[k]--; return; }
-    db.likes.push(current.id);
-    if(current.likesBack && !db.matches[current.id]){
-      db.matches[current.id]={since:Date.now()}; db.chats[current.id]=db.chats[current.id]||[];
-      $('matchName').textContent=current.name; matchedId=current.id;
-      $('matchScreen').classList.remove('hidden');
-    }
-  } else db.passes.push(current.id);
-  save(); renderCard();
-}
-let matchedId=null;
-
-// ---------- LIKES / MATCHES ----------
-function renderLikes(){
-  const liked=SAMPLES.filter(p=>db.likes.includes(p.id));
-  $('likesList').innerHTML = liked.length ? liked.map(p=>`<div class="item"><div class="dot" style="${grad(p.c)}">${esc(p.name[0])}</div><div style="flex:1"><b>${esc(p.name)}</b><br/><small>${esc(p.city)}</small></div><small>${db.matches[p.id]?'Matched':'Waiting'}</small></div>`).join('') : '<p class="muted" style="padding:12px">You have not liked anyone yet.</p>';
-}
-function renderMatches(){
-  const ids=Object.keys(db.matches).filter(id=>!db.blocked.includes(id));
-  $('matchesList').innerHTML = ids.length ? ids.map(id=>{const p=SAMPLES.find(x=>x.id===id);return `<div class="item" style="cursor:pointer" onclick="openChatWith('${id}')"><div class="dot" style="${grad(p.c)}">${esc(p.name[0])}</div><div style="flex:1"><b>${esc(p.name)}</b><br/><small>${esc(p.city)} · ${esc(p.intent)}</small></div><small>Chat →</small></div>`}).join('') : '<p class="muted" style="padding:12px">No matches yet. Keep discovering.</p>';
-}
-
-// ---------- MESSAGES ----------
-let activeChat=null;
-function renderMessages(){
-  closeChat(false);
-  const ids=Object.keys(db.matches).filter(id=>!db.blocked.includes(id));
-  $('msgList').innerHTML = ids.length ? '<div class="panel list">'+ids.map(id=>{const p=SAMPLES.find(x=>x.id===id);const last=(db.chats[id]||[]).slice(-1)[0];return `<div class="item" style="cursor:pointer" onclick="openChatWith('${id}')"><div class="dot" style="${grad(p.c)}">${esc(p.name[0])}</div><div style="flex:1"><b>${esc(p.name)}</b><br/><small>${last?esc(last.text):'Say hello'}</small></div></div>`}).join('')+'</div>' : '<div class="panel"><p class="muted">Messages appear here once you match with someone.</p></div>';
-}
-function openChatWith(id){
-  if(!db.matches[id]) return;
-  $('matchScreen').classList.add('hidden');
-  tab('messages');
-  activeChat=id; const p=SAMPLES.find(x=>x.id===id);
-  $('chatName').textContent=p.name;
-  $('msgList').classList.add('hidden'); $('chatView').classList.remove('hidden'); document.body.classList.add('in-chat');
-  drawChat();
-}
-function closeChat(redraw=true){ activeChat=null; document.body.classList.remove('in-chat'); if($('chatView')) $('chatView').classList.add('hidden'); if($('msgList')) $('msgList').classList.remove('hidden'); if(redraw && $('tab-messages') && !$('tab-messages').classList.contains('hidden')) renderMessages(); }
-function drawChat(){
-  const msgs=db.chats[activeChat]||[];
-  $('bubbles').innerHTML = msgs.length ? msgs.map(m=>`<div class="b ${m.from==='me'?'me':'them'}">${esc(m.text)}<small>${new Date(m.t).toLocaleTimeString([], {hour:'2-digit',minute:'2-digit'})}</small></div>`).join('') : '<p class="muted" style="text-align:center;font-size:13px">Say hello to start the conversation.</p>';
-  $('bubbles').scrollTop=$('bubbles').scrollHeight;
-}
-function sendMsg(){
-  const t=$('msgInput').value.trim(); if(!t||!activeChat) return;
-  db.chats[activeChat].push({from:'me',text:t,t:Date.now()}); $('msgInput').value=''; save(); drawChat();
-  setTimeout(()=>{ const replies=['Hi! Nice to meet you.','Haha, that made me smile 😊','What do you do for fun?','That sounds lovely. Tell me more!']; db.chats[activeChat].push({from:'them',text:replies[Math.floor(Math.random()*replies.length)],t:Date.now()}); save(); if(activeChat) drawChat(); },900);
-}
-function blockUser(){ if(!activeChat) return; if(!confirm('Block this person? You will no longer see each other.')) return; db.blocked.push(activeChat); save(); closeChat(); renderMessages(); }
-function reportUser(){ if(!activeChat) return; const r=prompt('Why are you reporting this person? (for example: harassment, scam, fake profile)'); if(!r) return; db.reported.push(activeChat); save(); alert('Thank you. Our safety team will review this report. The person has been hidden from you.'); closeChat(); renderMessages(); }
-
-// ---------- PROFILE ----------
-function saveProfile(){
-  db.user.bio=$('myBio').value.trim(); db.user.interests=$('myInterests').value.trim(); db.user.intent=$('myIntent').value;
-  save(); $('pMsg').textContent='Profile saved.';
-}
-function toggleDark(){ document.body.classList.toggle('light', !$('darkToggle').checked); }
-
-// ---------- START ----------
-if(db.user){ show('welcome'); } else show('welcome');
-</script>
-
-<script>
-// 3D tilt for the main discovery card (mouse and pen only)
-(function(){
-  if(!window.matchMedia('(hover:hover) and (pointer:fine)').matches) return;
-  const apply = (el, e) => {
-    const r = el.getBoundingClientRect();
-    const x = (e.clientX - r.left) / r.width - 0.5, y = (e.clientY - r.top) / r.height - 0.5;
-    el.style.transform = 'rotateX(' + (-y*10).toFixed(2) + 'deg) rotateY(' + (x*12).toFixed(2) + 'deg) translateZ(20px)';
-  };
-  document.addEventListener('pointermove', e => { const c = e.target.closest && e.target.closest('.pcard'); if(c) apply(c, e); });
-  document.addEventListener('pointerout', e => { const c = e.target.closest && e.target.closest('.pcard'); if(c) c.style.transform=''; });
-})();
-</script>
+<div id="toast" class="toast"></div>
 
 <script type="module">
-import { signUp, logIn, resendVerification, resetPassword, logOut, watchAuth, saveProfile, deleteAccount } from './gcc-db.js';
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, createUserWithEmailAndPassword, sendEmailVerification, signInWithEmailAndPassword, signOut,
+         sendPasswordResetEmail, onAuthStateChanged, deleteUser } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, doc, getDoc, getDocs, setDoc, updateDoc, deleteDoc, addDoc, collection, query, where, orderBy, limit,
+         onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
+// ---------- SETUP ----------
+const app = initializeApp({
+  apiKey: "AIzaSyDA4qV0qX-SvyET_Sg1sOgNDJ1-VE0_NWI",
+  authDomain: "ghana-city-connect.firebaseapp.com",
+  projectId: "ghana-city-connect",
+  storageBucket: "ghana-city-connect.firebasestorage.app",
+  messagingSenderId: "28685837626",
+  appId: "1:28685837626:web:eb6fdce29ddca9e01d1c03",
+  measurementId: "G-RQHBY5H20Y"
+});
+const auth = getAuth(app);
+const db = getFirestore(app);
+const DAILY_LIKES = 20;
+const SITE = "https://city-driver.online/index.html#login";
+
+// ---------- HELPERS ----------
 const $ = id => document.getElementById(id);
-const msg = (id, t) => { $(id).textContent = t; };
-const human = e => (e && e.message && !e.code) ? e.message : (e && e.code === 'auth/email-already-in-use' ? 'That email already has an account. Log in instead.'
-  : e && e.code === 'auth/invalid-email' ? 'Please enter a valid email address.'
-  : e && e.code === 'auth/weak-password' ? 'Password must be at least 8 characters.'
-  : e && (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') ? 'Email or password is not correct.'
-  : e && e.code === 'auth/too-many-requests' ? 'Too many attempts. Please wait a few minutes and try again.'
-  : (e && e.message) || 'Something went wrong. Please try again.');
+const esc = v => String(v == null ? "" : v).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const yearsSince = dob => { const d = new Date(dob), n = new Date(); let a = n.getFullYear() - d.getFullYear(); if(n < new Date(n.getFullYear(), d.getMonth(), d.getDate())) a--; return a; };
+const pairOf = (a, b) => [a, b].sort().join("_");
+const today = () => new Date().toISOString().slice(0, 10);
+const toast = t => { const el = $("toast"); el.textContent = t; el.style.display = "block"; clearTimeout(window._t); window._t = setTimeout(() => el.style.display = "none", 3200); };
+const say = (id, text, kind) => { const el = $(id); el.textContent = text; el.className = "msg " + (kind || "err"); };
+const clearSay = id => { $(id).textContent = ""; $(id).className = "msg"; };
+function fixErr(e){
+  const c = e && e.code;
+  if(c === "auth/email-already-in-use") return "That email already has an account. Log in instead.";
+  if(c === "auth/invalid-email") return "Please enter a valid email address.";
+  if(c === "auth/weak-password") return "Password must be at least 8 characters.";
+  if(c === "auth/invalid-credential" || c === "auth/wrong-password" || c === "auth/user-not-found") return "Email or password is not correct.";
+  if(c === "auth/too-many-requests") return "Too many attempts. Please wait a few minutes and try again.";
+  if(c === "permission-denied") return "This action is not allowed for your account yet. Please log out and log in again.";
+  return (e && e.message) || "Something went wrong. Please try again.";
+}
+window.go = id => { ["welcome","signup","login","app"].forEach(s => $(s).classList.toggle("hidden", s !== id)); window.scrollTo(0, 0); };
 
-window.signup = async () => {
-  msg('suMsg', '');
-  if(!$('suConsent') || !$('suConsent').checked){ msg('suMsg', 'Please tick the box to confirm you are 18 or older and agree to the Privacy notice.'); return; }
+// ---------- SIGN UP ----------
+window.doSignup = async () => {
+  clearSay("suMsg");
+  const f = { name:$("suName").value.trim(), email:$("suEmail").value.trim(), password:$("suPass").value, dob:$("suDob").value,
+    gender:$("suGender").value, country:$("suCountry").value.trim(), city:$("suCity").value.trim(), language:$("suLang").value };
+  const labels = { name:"Full name", email:"Email address", password:"Password", dob:"Date of birth", gender:"Gender", country:"Country", city:"City", language:"Preferred language" };
+  const missing = Object.keys(labels).filter(k => !f[k]).map(k => labels[k]);
+  if(missing.length) return say("suMsg", "Please fill in: " + missing.join(", ") + ".");
+  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(f.email)) return say("suMsg", "Please enter a valid email address.");
+  if(f.password.length < 8) return say("suMsg", "Password must be at least 8 characters.");
+  if(yearsSince(f.dob) < 18) return say("suMsg", "You must be 18 or older to use Ghana City Connect.");
+  if(!$("suConsent").checked) return say("suMsg", "Please tick the box to confirm you are 18 or older and agree to the Privacy notice.");
   try{
-    await signUp({
-      name: $('suName').value.trim(), email: $('suEmail').value.trim(), password: $('suPass').value,
-      dob: $('suDob').value, gender: $('suGender').value, country: $('suCountry').value.trim(),
-      city: $('suCity').value.trim(), language: $('suLang').value
+    const cred = await createUserWithEmailAndPassword(auth, f.email, f.password);
+    await setDoc(doc(db, "users", cred.user.uid), { name:f.name, dob:f.dob, gender:f.gender, country:f.country, city:f.city,
+      language:f.language, bio:"", interests:"", intent:"Long-term relationship", status:"pending", createdAt:serverTimestamp() });
+    await sendEmailVerification(cred.user, { url: SITE, handleCodeInApp: false });
+    await signOut(auth);
+    $("suPass").value = "";
+    go("login");
+    say("liMsg", "Account created. We sent a verification link to your email. Verify it, then log in.", "info");
+  }catch(e){ say("suMsg", fixErr(e)); }
+};
+
+// ---------- LOG IN ----------
+window.doLogin = async () => {
+  clearSay("liMsg");
+  try{
+    const cred = await signInWithEmailAndPassword(auth, $("liEmail").value.trim(), $("liPass").value);
+    await cred.user.reload();
+    if(!cred.user.emailVerified){
+      await signOut(auth);
+      return say("liMsg", "Please verify your email first. Check your inbox and spam folder, then log in again.", "info");
+    }
+    await enterWith(cred.user);
+  }catch(e){ say("liMsg", fixErr(e)); }
+};
+
+async function enterWith(user){
+  const snap = await getDoc(doc(db, "users", user.uid));
+  if(!snap.exists()){ await signOut(auth); return say("liMsg", "Your profile could not be found. Please contact support."); }
+  const u = snap.data();
+  if(u.status === "suspended"){ await signOut(auth); return say("liMsg", "This account is suspended. Please contact support.", "info"); }
+  if(u.status === "rejected"){ await signOut(auth); return say("liMsg", "Your application could not be approved. Please contact support.", "info"); }
+  if(u.status === "pending"){
+    // A verified member goes live straight away.
+    await setDoc(doc(db, "publicProfiles", user.uid), {
+      displayName: String(u.name).split(" ")[0], birthYear: new Date(u.dob).getFullYear(), city: u.city, country: u.country,
+      language: u.language, gender: u.gender, bio: u.bio || "", interests: u.interests || "", intent: u.intent || "Long-term relationship", hidden: false
     });
-    $('suPass').value = '';
-    show('login');
-    msg('liMsg', 'Account created. We sent a verification link to your email. Verify it, then log in.');
-  }catch(e){ msg('suMsg', human(e)); }
-};
-
-window.login = async () => {
-  msg('liMsg', '');
-  try{
-    const p = await logIn($('liEmail').value.trim(), $('liPass').value);
-    if(!p){ return msg('liMsg', 'Profile not found. Please contact support.'); }
-    db.user = { name:p.name, email:$('liEmail').value.trim(), dob:p.dob, city:p.city, country:p.country, bio:p.bio||'', interests:p.interests||'', intent:p.intent||'Long-term relationship' };
-    save(); enterApp();
-  }catch(e){ msg('liMsg', human(e)); }
-};
+    await updateDoc(doc(db, "users", user.uid), { status: "approved", activatedAt: serverTimestamp() });
+    u.status = "approved";
+  }
+  me = { uid: user.uid, ...u };
+  startApp();
+}
 
 window.forgot = async () => {
-  const email = $('liEmail').value.trim();
-  if(!email) return msg('liMsg', 'Type your email address first, then tap Forgot password.');
-  try{ await resetPassword(email); msg('liMsg', 'If an account exists for that email, a reset link has been sent.'); }
-  catch(e){ msg('liMsg', human(e)); }
+  const email = $("liEmail").value.trim();
+  if(!email) return say("liMsg", "Type your email address first, then tap Forgot password.", "info");
+  try{ await sendPasswordResetEmail(auth, email); say("liMsg", "If an account exists for that email, a reset link has been sent.", "info"); }
+  catch(e){ say("liMsg", fixErr(e)); }
 };
-
 window.resend = async () => {
-  const email = $('liEmail').value.trim(), pass = $('liPass').value;
-  if(!email || !pass) return msg('liMsg', 'Enter your email and password, then tap Resend verification email.');
-  try{ await resendVerification(email, pass); msg('liMsg', 'A new verification email has been sent.'); }
-  catch(e){ msg('liMsg', human(e)); }
-};
-
-window.logout = async () => { try{ await logOut(); }catch(e){} db = {user:null,likes:[],matches:{},passes:[],blocked:[],reported:[],chats:{},likeCount:{}}; localStorage.removeItem('gcc_demo'); show('welcome'); };
-
-window.saveProfile = async () => {
-  const bio = $('myBio').value.trim(), interests = $('myInterests').value.trim(), intent = $('myIntent').value;
+  const email = $("liEmail").value.trim(), pass = $("liPass").value;
+  if(!email || !pass) return say("liMsg", "Enter your email and password, then tap Resend verification email.", "info");
   try{
-    const u = (await import('./gcc-db.js')).auth.currentUser;
-    if(u) await saveProfile(u.uid, { bio, interests, intent });
-    db.user.bio = bio; db.user.interests = interests; db.user.intent = intent; save();
-    msg('pMsg', 'Profile saved.');
-  }catch(e){ msg('pMsg', human(e)); }
+    const cred = await signInWithEmailAndPassword(auth, email, pass);
+    await sendEmailVerification(cred.user, { url: SITE, handleCodeInApp: false });
+    await signOut(auth);
+    say("liMsg", "A new verification email has been sent.", "info");
+  }catch(e){ say("liMsg", fixErr(e)); }
 };
 
-window.resetDemo = async () => {
-  if(!confirm('Delete your account and all your data? This cannot be undone.')) return;
-  try{ await deleteAccount(); }
-  catch(e){ alert(human(e)); return; }
-  localStorage.removeItem('gcc_demo'); db = {user:null,likes:[],matches:{},passes:[],blocked:[],reported:[],chats:{},likeCount:{}};
-  show('welcome');
-};
+window.doLogout = async () => { await signOut(auth); me = null; resetState(); go("welcome"); };
+function resetState(){ cur = null; members = []; excluded = new Set(); passes = new Set(); stopChat(); }
 
-// keep the session in step with Firebase
-watchAuth(user => { if(!user && db.user){ /* signed out elsewhere */ } });
-</script>
+// ---------- SESSION ----------
+let me = null;
+onAuthStateChanged(auth, async user => {
+  if(user && user.emailVerified && !me){
+    try{ await enterWith(user); }catch(e){ go("welcome"); }
+  } else if(!user && !me){
+    go("welcome");
+  }
+});
 
-<script type="module">
-import { auth } from './gcc-db.js';
-import { logIn, logOut } from './gcc-db.js';
-import { discoverProfiles, likeMember, myMatches, listMessages, sendMessage, reportMember, blockMember } from './gcc-admin.js';
-
-const $ = id => document.getElementById(id);
-const esc = v => String(v == null ? '' : v).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-const me = () => auth.currentUser && auth.currentUser.uid;
-let members = null, cur = null, chatWith = null;
-const pairOf = (a, b) => [a, b].sort().join('_');
-const grad = c => 'background:linear-gradient(160deg,#FF4FA3,#8B5CF6)';
-
-// ---------- LOG IN: only approved members enter ----------
-window.login = async () => {
-  $('liMsg').textContent = '';
-  try{
-    const p = await logIn($('liEmail').value.trim(), $('liPass').value);
-    if(!p){ $('liMsg').textContent = 'Profile not found. Please contact support.'; return; }
-    if(p.status !== 'approved'){
-      await logOut();
-      const info = p.status === 'suspended' ? 'Your account is currently suspended. Please contact support for help.'
-        : p.status === 'rejected' ? 'Your application could not be approved. Please contact support for help.'
-        : 'Thank you. Your email is verified, and your profile is now waiting for approval. You can log in as soon as it has been approved.';
-      $('liMsg').textContent = info;
-      $('liMsg').style.color = '#E9E6FF';
-      $('liMsg').style.background = 'rgba(139,92,246,.18)';
-      $('liMsg').style.border = '1px solid rgba(139,92,246,.45)';
-      $('liMsg').style.borderRadius = '12px';
-      $('liMsg').style.padding = '10px 12px';
-      return;
-    }
-    members = null;
-    db.user = { name:p.name, email:$('liEmail').value.trim(), dob:p.dob, city:p.city, country:p.country, bio:p.bio||'', interests:p.interests||'', intent:p.intent||'Long-term relationship' };
-    save(); enterApp();
-  }catch(e){ $('liMsg').textContent = 'Email or password is not correct, or your email is not verified yet.'; }
-};
-
-// ---------- DISCOVER: approved members only ----------
-async function loadMembers(){ if(!members) members = await discoverProfiles(); return members; }
-window.renderCard = async () => {
-  const left = DAILY_LIKES - (db.likeCount[todayKey()] || 0);
-  $('likesLeft').textContent = 'Free likes left today: ' + Math.max(0, left);
-  let all;
-  try{ all = await loadMembers(); }
-  catch(e){ $('cardWrap').innerHTML = '<div class="panel" style="text-align:center;width:100%;max-width:380px"><h2>Could not load members</h2><p class="muted">' + esc(e.code || e.message) + '</p></div>'; $('actions').classList.add('hidden'); return; }
-  const list = all.filter(p => !db.passes.includes(p.uid) && !db.likes.includes(p.uid) && !db.blocked.includes(p.uid) && !db.reported.includes(p.uid)
-    && (!$('fCountry').value || p.country === $('fCountry').value)
-    && (!$('fAge').value || (p.age >= +$('fAge').value.split('-')[0] && p.age <= +$('fAge').value.split('-')[1])));
-  cur = list[0] || null;
-  if(!cur){ $('cardWrap').innerHTML = '<div class="panel" style="text-align:center;width:100%;max-width:380px"><h2>' + (all.length ? 'No more profiles' : 'No members yet') + '</h2><p class="muted">' + (all.length ? 'Check back later, or change your filters.' : 'New members appear here as soon as they verify their email and log in.') + '</p></div>'; $('actions').classList.add('hidden'); return; }
-  $('actions').classList.remove('hidden');
-  const initial = esc((cur.displayName || '?')[0]);
-  const interests = String(cur.interests || '').split(',').map(x => x.trim()).filter(Boolean);
-  $('cardWrap').innerHTML = `<div class="pcard"><div class="pavatar" style="${grad()}">${initial}<span class="tag">${esc(cur.city)}, ${esc(cur.country)}</span></div>
-    <div class="pbody"><h3>${esc(cur.displayName)}, ${cur.age}</h3><p>${esc(cur.bio)}</p>
-    <div class="chips">${interests.map(i => '<span>' + esc(i) + '</span>').join('')}<span>Looking for: ${esc(cur.intent)}</span><span>${esc(cur.language)}</span></div></div></div>`;
-};
-
-window.swipe = async liked => {
-  if(!cur) return;
-  if(liked){
-    const k = todayKey(); db.likeCount[k] = (db.likeCount[k] || 0) + 1;
-    if(db.likeCount[k] > DAILY_LIKES){ db.likeCount[k]--; alert("You have used today's free likes. Come back tomorrow."); return; }
-    db.likes.push(cur.uid); save();
-    const pair = await likeMember(me(), cur.uid);
-    if(pair){
-      db.matches[cur.uid] = { since: Date.now() }; save();
-      window.matchedUid = cur.uid;
-      $('matchName').textContent = cur.displayName;
-      $('matchScreen').classList.remove('hidden');
-    }
-  } else { db.passes.push(cur.uid); save(); }
-  renderCard();
-};
-
-// ---------- LIKES AND MATCHES ----------
-window.renderLikes = async () => {
-  const list = (await loadMembers()).filter(p => db.likes.includes(p.uid));
-  $('likesList').innerHTML = list.length ? list.map(p => `<div class="item"><div class="dot" style="${grad()}">${esc(p.displayName[0])}</div><div style="flex:1"><b>${esc(p.displayName)}</b><br/><small>${esc(p.city)}</small></div><small>${db.matches[p.uid] ? 'Matched' : 'Waiting'}</small></div>`).join('') : '<p class="muted" style="padding:12px">You have not liked anyone yet.</p>';
-};
-window.renderMatches = async () => {
-  const ms = await myMatches(me());
-  for(const m of ms){ const other = m.users.find(u => u !== me()); if(other && !db.blocked.includes(other)) db.matches[other] = db.matches[other] || { since: Date.now() }; }
-  save();
-  const pub = await loadMembers();
-  const ids = Object.keys(db.matches).filter(id => !db.blocked.includes(id));
-  $('matchesList').innerHTML = ids.length ? ids.map(id => { const p = pub.find(x => x.uid === id) || { displayName:'Member', city:'' }; return `<div class="item" style="cursor:pointer" onclick="openChatWith('${esc(id)}')"><div class="dot" style="${grad()}">${esc(p.displayName[0])}</div><div style="flex:1"><b>${esc(p.displayName)}</b><br/><small>${esc(p.city)}</small></div><small>Chat →</small></div>`; }).join('') : '<p class="muted" style="padding:12px">No matches yet. Keep discovering.</p>';
-};
-
-// ---------- MESSAGES (saved in the database) ----------
-window.renderMessages = async () => {
-  window.closeChat(false);
-  const pub = await loadMembers();
-  const ids = Object.keys(db.matches).filter(id => !db.blocked.includes(id));
-  $('msgList').innerHTML = ids.length ? '<div class="panel list">' + ids.map(id => { const p = pub.find(x => x.uid === id) || { displayName:'Member' }; return `<div class="item" style="cursor:pointer" onclick="openChatWith('${esc(id)}')"><div class="dot" style="${grad()}">${esc(p.displayName[0])}</div><div style="flex:1"><b>${esc(p.displayName)}</b><br/><small>Open the conversation</small></div></div>`; }).join('') + '</div>' : '<div class="panel"><p class="muted">Messages appear here once you match with someone.</p></div>';
-};
-window.openChatWith = async id => {
-  if(!db.matches[id] || !me()) return;
-  $('matchScreen').classList.add('hidden');
-  window.tab('messages');
-  chatWith = id;
-  const p = (await loadMembers()).find(x => x.uid === id) || { displayName:'Member' };
-  $('chatName').textContent = p.displayName;
-  $('msgList').classList.add('hidden'); $('chatView').classList.remove('hidden'); document.body.classList.add('in-chat');
-  await drawChat();
-};
-async function drawChat(){
-  const msgs = await listMessages(pairOf(me(), chatWith));
-  $('bubbles').innerHTML = msgs.length ? msgs.map(m => `<div class="b ${m.from === me() ? 'me' : 'them'}">${esc(m.text)}</div>`).join('') : '<p class="muted" style="text-align:center;font-size:13px">Say hello to start the conversation.</p>';
-  $('bubbles').scrollTop = $('bubbles').scrollHeight;
+function startApp(){
+  go("app");
+  $("whoami").textContent = me.name;
+  $("myAvatar").textContent = (me.name || "?")[0].toUpperCase();
+  $("myName").textContent = me.name;
+  $("myInfo").textContent = yearsSince(me.dob) + " · " + me.city + ", " + me.country;
+  $("myBio").value = me.bio || ""; $("myInterests").value = me.interests || ""; $("myIntent").value = me.intent || "Long-term relationship";
+  const countries = ["Ghana","Nigeria","South Africa","United States","United Kingdom","Canada","France","Germany","Kenya","Other"];
+  $("fCountry").innerHTML = '<option value="">Any country</option>' + countries.map(c => `<option>${c}</option>`).join("");
+  tab("discover");
 }
-window.sendMsg = async () => {
-  const t = $('msgInput').value.trim(); if(!t || !chatWith) return;
-  $('msgInput').value = '';
-  try{ await sendMessage(pairOf(me(), chatWith), me(), t); await drawChat(); }
-  catch(e){ alert('Message could not be sent. ' + (e.message || e.code)); }
+
+// ---------- TABS ----------
+window.tab = t => {
+  ["discover","likes","matches","messages","profile"].forEach(x => $("tab" + x[0].toUpperCase() + x.slice(1)).classList.toggle("hidden", x !== t));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.t === t));
+  if(t === "discover") loadDiscover();
+  if(t === "likes") loadLikes();
+  if(t === "matches") loadMatches();
+  if(t === "messages") loadMessageList();
 };
-window.closeChat = (redraw = true) => {
-  chatWith = null; document.body.classList.remove('in-chat');
-  if($('chatView')) $('chatView').classList.add('hidden');
-  if($('msgList')) $('msgList').classList.remove('hidden');
-  if(redraw && $('tab-messages') && !$('tab-messages').classList.contains('hidden')) window.renderMessages();
+
+// ---------- DISCOVER ----------
+let members = [], cur = null, excluded = new Set(), passes = new Set();
+
+async function loadDiscover(){
+  $("cardWrap").innerHTML = '<p class="muted">Loading members…</p>';
+  try{
+    const [sent, blocked, profiles] = await Promise.all([
+      getDocs(query(collection(db, "likes"), where("from", "==", me.uid))),
+      getDocs(query(collection(db, "blocks"), where("blocker", "==", me.uid))),
+      getDocs(query(collection(db, "publicProfiles"), limit(100)))
+    ]);
+    excluded = new Set([...sent.docs.map(d => d.data().to), ...blocked.docs.map(d => d.data().blocked)]);
+    members = profiles.docs.map(d => ({ uid: d.id, ...d.data() })).filter(p => p.uid !== me.uid && !p.hidden);
+    renderNext();
+  }catch(e){
+    $("cardWrap").innerHTML = `<div class="panel empty"><h3>Could not load members</h3><p class="muted">${esc(fixErr(e))}</p></div>`;
+  }
+}
+
+function renderNext(){
+  const left = DAILY_LIKES - (Number(localStorage.getItem("gcc_likes_" + me.uid + "_" + today())) || 0);
+  $("likesLeft").textContent = "Free likes left today: " + Math.max(0, left);
+  const c = $("fCountry").value, a = $("fAge").value;
+  const list = members.filter(p => !excluded.has(p.uid) && !passes.has(p.uid) && (!c || p.country === c)
+    && (!a || (yearsSince(new Date(p.birthYear, 0, 1)) >= +a.split("-")[0] && yearsSince(new Date(p.birthYear, 0, 1)) <= +a.split("-")[1])));
+  cur = list[0] || null;
+  if(!cur){
+    $("cardWrap").innerHTML = `<div class="panel empty" style="width:100%;max-width:400px"><h3>${members.length ? "No more profiles right now" : "No members yet"}</h3>
+      <p class="muted">${members.length ? "Check back later, or change your filters." : "New members appear here as soon as they verify their email and log in."}</p></div>`;
+    $("actions").classList.add("hidden");
+    return;
+  }
+  $("actions").classList.remove("hidden");
+  const age = yearsSince(new Date(cur.birthYear, 0, 1));
+  const interests = String(cur.interests || "").split(",").map(x => x.trim()).filter(Boolean);
+  $("cardWrap").innerHTML = `<div class="pcard">
+    <div class="pavatar"><span class="initial">${esc((cur.displayName || "?")[0])}</span><span class="loc">${esc(cur.city)}, ${esc(cur.country)}</span></div>
+    <div class="pbody">
+      <h3>${esc(cur.displayName)}, ${age}</h3>
+      <p class="bio">${esc(cur.bio) || "No bio yet."}</p>
+      <div class="chips">${interests.map(i => `<span>${esc(i)}</span>`).join("")}<span>Looking for: ${esc(cur.intent)}</span><span>${esc(cur.language)}</span></div>
+    </div></div>`;
+}
+
+window.passCurrent = () => { if(!cur) return; passes.add(cur.uid); renderNext(); };
+
+window.likeCurrent = async () => {
+  if(!cur) return;
+  const key = "gcc_likes_" + me.uid + "_" + today();
+  const used = Number(localStorage.getItem(key)) || 0;
+  if(used >= DAILY_LIKES) return toast("You have used today's free likes. Come back tomorrow.");
+  localStorage.setItem(key, used + 1);
+  const other = cur;
+  try{
+    await setDoc(doc(db, "likes", me.uid + "_" + other.uid), { from: me.uid, to: other.uid, createdAt: serverTimestamp() });
+    excluded.add(other.uid);
+    const reverse = await getDoc(doc(db, "likes", other.uid + "_" + me.uid));
+    if(reverse.exists()){
+      const pair = pairOf(me.uid, other.uid);
+      const existing = await getDoc(doc(db, "matches", pair));
+      if(!existing.exists()) await setDoc(doc(db, "matches", pair), { users: [me.uid, other.uid], active: true, createdAt: serverTimestamp() });
+      matchedWith = other;
+      $("matchName").textContent = other.displayName;
+      $("matchModal").classList.remove("hidden");
+    }
+  }catch(e){ toast(fixErr(e)); }
+  renderNext();
 };
-window.blockUser = async () => {
-  if(!chatWith || !confirm('Block this member? You will no longer see each other.')) return;
-  try{ await blockMember(me(), chatWith); }catch(e){}
-  db.blocked.push(chatWith); delete db.matches[chatWith]; save();
-  window.closeChat(); window.renderMessages();
+
+let matchedWith = null;
+window.closeMatch = () => $("matchModal").classList.add("hidden");
+window.startChatFromMatch = () => { closeMatch(); if(matchedWith) openChat(matchedWith); };
+
+// ---------- LIKES ----------
+async function loadLikes(){
+  try{
+    const [sent, received] = await Promise.all([
+      getDocs(query(collection(db, "likes"), where("from", "==", me.uid))),
+      getDocs(query(collection(db, "likes"), where("to", "==", me.uid)))
+    ]);
+    const names = async uids => {
+      const out = [];
+      for(const u of uids){ const s = await getDoc(doc(db, "publicProfiles", u)); if(s.exists()) out.push({ uid: u, ...s.data() }); }
+      return out;
+    };
+    const got = await names(received.docs.map(d => d.data().from));
+    const gave = await names(sent.docs.map(d => d.data().to));
+    $("likedYou").innerHTML = got.length ? got.map(p => row(p, "")).join("") : '<p class="muted">Nobody has liked you yet.</p>';
+    $("youLiked").innerHTML = gave.length ? gave.map(p => row(p, "")).join("") : '<p class="muted">You have not liked anyone yet.</p>';
+  }catch(e){ $("likedYou").innerHTML = `<p class="muted">${esc(fixErr(e))}</p>`; }
+}
+const rowInner = (p, extra) => `<div class="dot">${esc((p.displayName || "?")[0])}</div><div style="flex:1"><b>${esc(p.displayName)}</b><br/><small>${esc(p.city)}, ${esc(p.country)}</small></div>${extra}`;
+const row = (p, extra) => `<div class="item">${rowInner(p, extra)}</div>`;
+
+// ---------- MATCHES AND MESSAGES ----------
+async function myActiveMatches(){
+  const snap = await getDocs(query(collection(db, "matches"), where("users", "array-contains", me.uid), limit(100)));
+  const list = [];
+  for(const d of snap.docs){
+    const m = d.data(); if(!m.active) continue;
+    const other = m.users.find(u => u !== me.uid);
+    const prof = await getDoc(doc(db, "publicProfiles", other));
+    if(prof.exists()) list.push({ pair: d.id, uid: other, ...prof.data() });
+  }
+  return list;
+}
+async function loadMatches(){
+  $("matchList").innerHTML = '<p class="muted">Loading…</p>';
+  try{
+    const list = await myActiveMatches();
+    $("matchList").innerHTML = list.length ? list.map(p => `<div class="item" onclick="openChatById('${esc(p.uid)}')">${rowInner(p, '<small>Chat →</small>')}</div>`).join("")
+      : '<p class="muted">No matches yet. Keep discovering.</p>';
+  }catch(e){ $("matchList").innerHTML = `<p class="muted">${esc(fixErr(e))}</p>`; }
+}
+async function loadMessageList(){
+  stopChat();
+  $("chatView").classList.add("hidden"); $("msgList").classList.remove("hidden");
+  $("msgList").innerHTML = '<p class="muted" style="padding:16px">Loading…</p>';
+  try{
+    const list = await myActiveMatches();
+    $("msgList").innerHTML = list.length ? '<div class="panel">' + list.map(p => `<div class="item" onclick="openChatById('${esc(p.uid)}')">${rowInner(p, '<small>Open →</small>')}</div>`).join("") + "</div>"
+      : '<div class="panel"><p class="muted">Messages appear here once you match with someone.</p></div>';
+  }catch(e){ $("msgList").innerHTML = `<p class="muted" style="padding:16px">${esc(fixErr(e))}</p>`; }
+}
+window.openChatById = async uid => {
+  const p = (await getDoc(doc(db, "publicProfiles", uid))).data();
+  openChat({ uid, ...p });
 };
-window.reportUser = async () => {
+
+let chatWith = null, unsubChat = null;
+function pairNow(){ return pairOf(me.uid, chatWith.uid); }
+function openChat(p){
+  chatWith = p;
+  $("tabMessages").classList.remove("hidden");
+  ["discover","likes","matches","profile"].forEach(x => $("tab" + x[0].toUpperCase() + x.slice(1)).classList.add("hidden"));
+  document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("on", b.dataset.t === "messages"));
+  $("msgList").classList.add("hidden"); $("chatView").classList.remove("hidden");
+  $("chatName").textContent = p.displayName;
+  stopChat();
+  unsubChat = onSnapshot(query(collection(db, "matches", pairNow(), "messages"), orderBy("createdAt", "asc"), limit(200)), snap => {
+    const msgs = snap.docs.map(d => d.data());
+    $("bubbles").innerHTML = msgs.length ? msgs.map(m => `<div class="b ${m.from === me.uid ? "me" : "them"}">${esc(m.text)}</div>`).join("")
+      : '<p class="muted" style="text-align:center;font-size:14px">Say hello to start the conversation.</p>';
+    $("bubbles").scrollTop = $("bubbles").scrollHeight;
+  }, () => toast("Messages could not load right now."));
+}
+function stopChat(){ if(unsubChat){ unsubChat(); unsubChat = null; } chatWith = null; }
+window.closeChat = () => { stopChat(); loadMessageList(); };
+
+window.sendMessage = async () => {
+  const text = $("msgInput").value.trim();
+  if(!text || !chatWith) return;
+  $("msgInput").value = "";
+  try{ await addDoc(collection(db, "matches", pairNow(), "messages"), { from: me.uid, text, createdAt: serverTimestamp() }); }
+  catch(e){ toast(fixErr(e)); }
+};
+
+window.blockCurrent = async () => {
+  if(!chatWith || !confirm("Block this member? You will no longer see each other.")) return;
+  const other = chatWith.uid;
+  try{
+    await setDoc(doc(db, "blocks", me.uid + "_" + other), { blocker: me.uid, blocked: other, createdAt: serverTimestamp() });
+    await updateDoc(doc(db, "matches", pairOf(me.uid, other)), { active: false });
+  }catch(e){ toast(fixErr(e)); }
+  excluded.add(other);
+  closeChat();
+  toast("Member blocked.");
+};
+window.reportCurrent = async () => {
   if(!chatWith) return;
-  const reason = prompt('Why are you reporting this member? (for example: harassment, scam, fake profile, under 18)');
+  const reason = prompt("Why are you reporting this member? (for example: harassment, scam, fake profile, under 18)");
   if(!reason) return;
-  try{ await reportMember(me(), chatWith, reason); }catch(e){}
-  db.reported.push(chatWith); delete db.matches[chatWith]; save();
-  alert('Thank you. Our safety team will review this report. The member has been hidden from you.');
-  window.closeChat(); window.renderMessages();
+  try{ await addDoc(collection(db, "reports"), { reporter: me.uid, reported: chatWith.uid, reason, createdAt: serverTimestamp() }); toast("Thank you. Our team will review this report."); }
+  catch(e){ toast(fixErr(e)); }
+};
+
+// ---------- PROFILE ----------
+window.saveProfile = async () => {
+  clearSay("pMsg");
+  const fields = { bio: $("myBio").value.trim(), interests: $("myInterests").value.trim(), intent: $("myIntent").value };
+  try{
+    await updateDoc(doc(db, "users", me.uid), fields);
+    await setDoc(doc(db, "publicProfiles", me.uid), fields, { merge: true });
+    Object.assign(me, fields);
+    say("pMsg", "Profile saved.", "info");
+  }catch(e){ say("pMsg", fixErr(e)); }
+};
+
+window.deleteMyAccount = async () => {
+  if(!confirm("Delete your account? This cannot be undone.")) return;
+  try{
+    await setDoc(doc(db, "publicProfiles", me.uid), { hidden: true }, { merge: true }).catch(() => {});
+    await deleteDoc(doc(db, "users", me.uid));
+    await deleteUser(auth.currentUser);
+    me = null; resetState(); go("welcome");
+    toast("Your account has been deleted.");
+  }catch(e){ toast(fixErr(e)); }
 };
 </script>
 </body>
